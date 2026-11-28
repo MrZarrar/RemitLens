@@ -1,0 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Sans+Thai:wght@400;700&family=Noto+Sans:wght@400;700&display=block");
+body { margin: 0; padding: 30px; background: transparent; font-family: "Noto Sans", sans-serif; }
+.doc { position: relative; display: inline-block; overflow: hidden; }
+.sample { position: absolute; right: 10px; bottom: 8px; pointer-events: none; }
+.sample span { display: inline-block; font: 700 20px "Noto Sans", sans-serif; color: rgba(190, 30, 30, .75); border: 3px solid rgba(190, 30, 30, .75); padding: 0 10px; transform: rotate(-8deg); letter-spacing: 3px; }
+.thermal { width: 360px; background: #fbfaf6; padding: 26px 24px 34px; font-family: "Courier Prime", monospace; font-size: 18px; color: #222; box-shadow: 0 1px 0 #ddd; }
+.thermal h1 { font-size: 20px; text-align: center; margin: 0 0 4px; }
+.thermal .c { text-align: center; }
+.thermal .row { display: flex; justify-content: space-between; margin: 6px 0; }
+.thermal hr { border: 0; border-top: 2px dashed #999; margin: 14px 0; }
+.thermal .big { font-size: 22px; font-weight: 700; }
+.paper { width: 420px; padding: 34px 36px 40px; background: #fdfcf3; background-image: repeating-linear-gradient(#fdfcf3 0 37px, #b9cde0 37px 38px); font-family: "Caveat", cursive; font-size: 34px; line-height: 38px; color: #1f2d6b; }
+.chat { width: 380px; background: #8aa4c3; padding: 14px 14px 20px; font-size: 16px; }
+.chat .bar { background: #2b3a4d; color: #fff; margin: -14px -14px 14px; padding: 12px 16px; font-weight: 700; }
+.msg { max-width: 75%; padding: 9px 13px; border-radius: 16px; margin: 8px 0; background: #fff; }
+.me { margin-left: auto; background: #8de26b; }
+.time { font-size: 11px; color: #2b3a4d; margin: 0 6px; }
