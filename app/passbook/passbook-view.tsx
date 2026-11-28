@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ExportEntries } from "./export-entries";
 import { EntryDetails } from "./entry-details";
 import { entryStatus } from "@/lib/ledger/entry";
 import { useEffect, useState } from "react";
@@ -60,6 +61,7 @@ export function PassbookView({ d, lang, sample }: { d: Dictionary; lang: Languag
     {isCloudConfigured() ? <BenchmarkNote d={d} lang={lang} benchmarks={coverBenchmarks} /> : <p className="benchmark-note">{d.benchmarkNote}</p>}
 
     <p className="storage-note" role="status">{ledger.from === "cloud" ? d.storageCloud : d.storageSession}</p>
+    <ExportEntries entries={ledger.entries} d={d} lang={lang} />
     <ol className="ledger">
       {entries.map((e, i) => {
         const benchmarks = benchmarksFor(rates, e.date);

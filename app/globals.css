@@ -237,3 +237,8 @@ html[lang="my"] .page-heading h1 { flex-basis: 100%; }
 .storage-note { margin: 12px 0; font-size: 14px; color: var(--muted); }
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .entry-dialog input { width: 100%; min-height: 48px; padding: 8px; background: var(--page); border: 1px solid var(--rule); border-radius: 8px; }
+
+.export-panel { margin: 16px 0; padding: 16px; background: var(--page); border: 1px solid var(--rule); border-radius: 14px; }
+.export-panel summary { min-height: 48px; cursor: pointer; font-weight: 700; color: var(--cover); }
+.check-option { display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 8px 0; font-size: 14px; }
+.check-option input { width: 24px; height: 24px; flex-shrink: 0; accent-color: var(--cover); }
