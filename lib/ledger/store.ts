@@ -1,8 +1,9 @@
 import { getSupabase } from "@/lib/supabase/client";
 import { ensureSession } from "@/lib/supabase/session";
-import { addDemoEntry, markJustSaved, peekJustSaved, readDemoEntries, type Entry } from "@/lib/demo-entries";
+import { addDemoEntry, updateDemoEntry, deleteDemoEntry, markJustSaved, peekJustSaved, readDemoEntries, type Entry } from "@/lib/demo-entries";
 import { sampleBenchmarks } from "@/lib/sample-data";
 import type { Rate } from "./calc";
+import { validateEntry } from "./entry";
 
 export type SavedTo = "cloud" | "this-visit";
 
@@ -15,6 +16,7 @@ function warn(step: string) {
 }
 
 export async function saveEntry(entry: Omit<Entry, "id">): Promise<{ id: string; savedTo: SavedTo }> {
+  validateEntry(entry);
   let step = "client setup";
   let cloudId: string | undefined;
   try {
@@ -106,4 +108,29 @@ export async function shareRate(entryId: string, brokerKey: string): Promise<boo
     warn("rate sharing");
     return false;
   }
+}
+
+// Mutation failures stay visible: never silently edit/delete a cloud entry only locally.
+export async function updateEntry(entry: Entry, from: SavedTo): Promise<void> {
+  validateEntry(entry);
+  if (!entry.id) throw new Error("missing_entry");
+  if (from === "this-visit") return updateDemoEntry(entry);
+  const client = getSupabase();
+  if (!client) throw new Error("storage_unavailable");
+  await ensureSession(client);
+  const { data, error } = await client.from("entries").update({
+    sent_on: entry.date, baht_paid: entry.bahtPaid, fee_baht: entry.fee,
+    kyat_promised: entry.kyatPromised, kyat_received: entry.kyatReceived, broker_alias: entry.broker || null,
+  }).eq("id", entry.id).select("id").single();
+  if (error || data?.id !== entry.id) throw new Error("update_failed");
+}
+
+export async function deleteEntry(id: string, from: SavedTo): Promise<void> {
+  if (!id) throw new Error("missing_entry");
+  if (from === "this-visit") return deleteDemoEntry(id);
+  const client = getSupabase();
+  if (!client) throw new Error("storage_unavailable");
+  await ensureSession(client);
+  const { data, error } = await client.from("entries").delete().eq("id", id).select("id").single();
+  if (error || data?.id !== id) throw new Error("delete_failed");
 }

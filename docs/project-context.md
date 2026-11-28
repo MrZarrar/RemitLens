@@ -49,6 +49,10 @@ A phone-first remittance passbook for Myanmar workers in Thailand: photograph a 
 - Seed synthetic reports for Brokers A to E, all labelled SAMPLE. Broker E starts at 4 contributors; one new eligible demo contribution makes its median appear.
 - The threshold and seed counts are agreed demo parameters, not research findings. T2 specifies reporting windows, hash protection, retention and acceptance checks.
 
+## Approved private-passbook extension
+- Receipt status updates, entry details/edit/delete, clearer fee-inclusive totals, unsaved-entry warnings, quote calculator, selected-record CSV export, Add payment navigation and a hide-amounts screen control.
+- Export is a worker-entered record, not official proof; hide amounts is not encryption. No automatic complaint escalation or new community claims. [Acceptance plan](passbook-improvements-plan.md)
+
 ## Stretch
 - LINE capture, recipient confirmation, an exportable record, other corridors and a hosted demo URL.
 - Hosted receipt reading needs a separately agreed runtime and authentication design; no API-key deployment is in the MVP.

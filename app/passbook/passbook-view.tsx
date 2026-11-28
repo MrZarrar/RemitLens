@@ -1,5 +1,10 @@
 "use client";
 
+import Link from "next/link";
+import { PrivateAmounts } from "../components/amount-privacy";
+import { ExportEntries } from "./export-entries";
+import { EntryDetails } from "./entry-details";
+import { entryStatus } from "@/lib/ledger/entry";
 import { useEffect, useState } from "react";
 import type { Dictionary, Language } from "@/lib/i18n/server";
 import { formatDate, formatNumber } from "@/lib/i18n/format";
@@ -13,6 +18,8 @@ import { Difference, SampleBadge } from "../components/ui";
 
 export function PassbookView({ d, lang, sample }: { d: Dictionary; lang: Language; sample: Entry[] }) {
   const [ledger, setLedger] = useState<{ entries: Entry[]; from: SavedTo; rates: Rate[]; fresh: string | null } | null>(null);
+  const [selected, setSelected] = useState<Entry | null>(null);
+  const [showSample, setShowSample] = useState(false);
   useEffect(() => {
     let active = true;
     Promise.all([loadEntries(), loadRates()]).then(([result, rates]) => {
@@ -21,19 +28,22 @@ export function PassbookView({ d, lang, sample }: { d: Dictionary; lang: Languag
     return () => { active = false; };
   }, []);
 
-  const heading = <div className="page-heading"><h1>{d.passbookTitle}</h1>{ledger?.entries.length === 0 && <SampleBadge d={d} />}</div>;
+  const heading = <div className="page-heading"><h1>{d.passbookTitle}</h1>{<SampleBadge d={d} />}</div>;
   if (!ledger) return <>{heading}<ol className="ledger" aria-busy="true" /></>;
 
   const { rates, fresh } = ledger;
-  const entries = [...(ledger.entries.length ? ledger.entries : sample)].sort((a, b) => b.date.localeCompare(a.date));
-  const coverBenchmarks = benchmarksFor(rates, entries[0].date);
+  const entries = [...(ledger.entries.length ? ledger.entries : showSample ? sample : [])].sort((a, b) => b.date.localeCompare(a.date));
+  const coverBenchmarks = benchmarksFor(rates, entries[0]?.date ?? "");
   const totals = passbookTotals(entries, rates);
 
   return <>
     {heading}
-    <section className="cover" aria-label={d.passbookTitle}>
+    <PrivateAmounts d={d}>
+    {ledger.entries.length === 0 && <div className="empty-passbook"><p>{d.emptyPassbook}</p><Link className="button primary" href="/capture">{d.captureTitle}</Link><button className="button quiet" type="button" onClick={() => setShowSample(!showSample)}>{showSample ? d.hideSamples : d.viewSamples}</button></div>}
+    {entries.length > 0 && <section className="cover" aria-label={d.passbookTitle}>
       <p className="cover-label">{d.totalBahtSent}</p>
       <p className="cover-number">{formatNumber(totals.bahtSent, 0)} <span className="unit">THB</span></p>
+      <p className="cover-pending">{d.fieldFee}: {formatNumber(totals.feesBaht)} THB · {d.totalPaid}: {formatNumber(totals.bahtSent + totals.feesBaht)} THB</p>
       <div className="cover-split">
         <div>
           <p className="cover-label">{d.totalKyatReceived}</p>
@@ -41,16 +51,19 @@ export function PassbookView({ d, lang, sample }: { d: Dictionary; lang: Languag
           {totals.kyatPromisedPending > 0 && <p className="cover-pending">+ {formatNumber(totals.kyatPromisedPending, 0)} MMK {d.promisedNotConfirmed}</p>}
         </div>
         <div>
-          <p className="cover-label">{d.totalDifference}</p>
-          <Difference d={d} value={totals.rateDifferenceKyat} />
+          <p className="cover-label">{d.totalDifferenceWithFees}</p>
+          <Difference d={d} value={totals.totalDifferenceKyat} />
         </div>
       </div>
+      {totals.kyatPromisedPending > 0 && <p className="cover-pending">{d.provisionalComparison}</p>}
+      {totals.entriesWithoutBenchmark > 0 && <p className="cover-pending">{d.missingComparisons.replace("{count}",String(totals.entriesWithoutBenchmark))}</p>}
       <p className="cover-label cover-scale-label">{d.yourAverage}: <b>{formatNumber(totals.averageRate, 1)}</b></p>
       <RateScale d={d} benchmarks={coverBenchmarks} marks={[{ label: d.scaleYou, rate: totals.averageRate, strong: true }]} />
-    </section>
+    </section>}
     {isCloudConfigured() ? <BenchmarkNote d={d} lang={lang} benchmarks={coverBenchmarks} /> : <p className="benchmark-note">{d.benchmarkNote}</p>}
 
-    {isCloudConfigured() && ledger.from === "this-visit" && <p className="benchmark-note" role="status">{d.passbookOffline}</p>}
+    <p className="storage-note" role="status">{ledger.from === "cloud" ? d.storageCloud : d.storageSession}</p>
+    <ExportEntries entries={ledger.entries} d={d} lang={lang} />
     <ol className="ledger">
       {entries.map((e, i) => {
         const benchmarks = benchmarksFor(rates, e.date);
@@ -67,7 +80,8 @@ export function PassbookView({ d, lang, sample }: { d: Dictionary; lang: Languag
               <Icon name="arrow" />
               <span>{formatNumber(kyat, 0)} <span className="unit">MMK</span></span>
             </p>
-            {e.kyatReceived === null && kyat !== null && <p className="muted small">{d.promisedNotConfirmed}</p>}
+            <p className="entry-status">{entryStatus(e) === "awaiting" ? d.statusAwaiting : entryStatus(e) === "less" ? d.statusLess : d.statusReceived}</p>
+            <button className="button quiet compact-action" type="button" onClick={() => setSelected(e)}>{d.viewDetails}</button>
             {border && border !== coverBenchmarks.border && <BenchmarkNote d={d} lang={lang} benchmarks={benchmarks} />}
             <Difference d={d} value={kyat === null || !border ? null : differenceKyat(e.bahtPaid, border.kyatPerBaht, kyat)} />
           </div>
@@ -78,5 +92,9 @@ export function PassbookView({ d, lang, sample }: { d: Dictionary; lang: Languag
         </li>;
       })}
     </ol>
+    {selected && <EntryDetails entry={selected} from={ledger.from} d={d} lang={lang} onClose={() => setSelected(null)}
+      onUpdate={entry => { setLedger({...ledger,entries:ledger.entries.map(e => e.id === entry.id ? entry : e)}); setSelected(null); }}
+      onDelete={id => { setLedger({...ledger,entries:ledger.entries.filter(e => e.id !== id)}); setSelected(null); }} />}
+    </PrivateAmounts>
   </>;
 }

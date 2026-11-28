@@ -35,7 +35,10 @@ it.each([["en", en], ["my", my]] as const)("renders editable manual and receipt 
       expect(html).toContain(dictionary.brokerDirectoryLoading);
       expect(html).toContain(params.mode ? dictionary.confirmIntroManual : dictionary.confirmSampleNote);
       expect(html).toMatch(/id="bahtPaid"[^>]*value="/);
-      expect(html).toMatch(/id="broker"[^>]*value="/);
+      expect(html).toMatch(/id="fee"[^>]*required/);
+      expect(html).toMatch(/id="broker"[^>]*maxLength="40"[^>]*value="/i);
+      expect(html).toContain(dictionary.totalPaid);
+      expect(html).toContain(dictionary.cloudSaveIntent);
       expect(html).not.toMatch(/<input[^>]*(?:id="(?:bahtPaid|broker)"[^>]*disabled|disabled[^>]*id="(?:bahtPaid|broker)")/);
       expect(html.includes('type="submit" disabled')).toBe(Boolean(params.mode));
       expect(html).not.toContain('id="share-rate"');

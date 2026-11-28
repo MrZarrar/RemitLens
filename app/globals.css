@@ -221,3 +221,29 @@ html[lang="my"] .page-heading h1 { flex-basis: 100%; }
 .capture-problem { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 14px; padding: 10px 12px; border-radius: 12px; background: var(--amber-bg); color: var(--amber); font-size: 15px; font-weight: 700; line-height: 1.5; }
 .capture-problem svg { flex: none; width: 18px; height: 18px; margin-top: 2px; }
 .cover-pending { font-size: 13px; color: var(--cover-ink); margin-top: 2px; }
+
+/* Private entry details reuse the passbook paper, rules and controls. */
+.entry-dialog { width: min(520px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto; border: 1px solid var(--rule); border-radius: 18px; padding: 20px; background: var(--paper); color: var(--ink); }
+.entry-dialog::backdrop { background: rgb(15 52 41 / .55); }
+.dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.dialog-heading h2 { font-size: 24px; }
+.dialog-actions, .empty-passbook { display: grid; gap: 12px; margin: 16px 0; }
+.compact-action { width: auto; min-height: 48px; padding: 8px 12px; font-size: 14px; }
+.payment-breakdown { margin: 16px 0; background: var(--page); padding: 16px; border-radius: 14px; }
+.payment-breakdown > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.payment-breakdown dt { color: var(--muted); font-size: 14px; }
+.payment-breakdown dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.entry-status { color: var(--stamp); font-size: 14px; font-weight: 600; margin: 6px 0; }
+.storage-note { margin: 12px 0; font-size: 14px; color: var(--muted); }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.entry-dialog input { width: 100%; min-height: 48px; padding: 8px; background: var(--page); border: 1px solid var(--rule); border-radius: 8px; }
+
+.export-panel { margin: 16px 0; padding: 16px; background: var(--page); border: 1px solid var(--rule); border-radius: 14px; }
+.export-panel summary { min-height: 48px; cursor: pointer; font-weight: 700; color: var(--cover); }
+.check-option { display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 8px 0; font-size: 14px; }
+.check-option input { width: 24px; height: 24px; flex-shrink: 0; accent-color: var(--cover); }
+
+.privacy-toolbar { max-width: 560px; margin: auto; padding: 0 20px 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.privacy-toolbar p { color: var(--muted); font-size: 12px; }
+.amounts-hidden { background: var(--page); color: var(--muted); border: 1px dashed var(--rule); border-radius: 14px; padding: 24px; margin: 16px 0; }
+.language-toggle { min-height: 48px; }

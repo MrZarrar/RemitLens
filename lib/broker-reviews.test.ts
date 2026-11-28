@@ -1,5 +1,6 @@
 import { beforeEach, expect, it, vi } from "vitest";
 import { getSupabase } from "./supabase/client";
+import { updateEntry } from "./ledger/store";
 import {
   loadBrokerReviews, loadMyBrokerReview, publishBrokerReview, withdrawBrokerReview,
 } from "./broker-reviews";
@@ -17,7 +18,7 @@ beforeEach(() => {
   vi.mocked(getSupabase).mockReturnValue(null);
 });
 
-function client(hasSession: boolean) {
+function client(hasSession: boolean, from = vi.fn()) {
   let session = hasSession ? {} : null;
   const rpc = vi.fn();
   const abortSignal = vi.fn();
@@ -32,9 +33,27 @@ function client(hasSession: boolean) {
     getSession: vi.fn(async () => ({ data: { session } })),
     signInAnonymously: vi.fn(async () => { session = {}; return { error: null }; }),
   };
-  vi.mocked(getSupabase).mockReturnValue({ rpc: call, auth } as unknown as ReturnType<typeof getSupabase>);
+  vi.mocked(getSupabase).mockReturnValue({ rpc: call, auth, from } as unknown as ReturnType<typeof getSupabase>);
   return { rpc, auth, abortSignal };
 }
+
+it("shares one session between a receipt correction and a new broker review", async () => {
+  const id = "sample-entry";
+  const eq = vi.fn(() => ({ select: () => ({ single: async () => ({ data: { id }, error: null }) }) }));
+  const update = vi.fn(() => ({ eq }));
+  const from = vi.fn(() => ({ update }));
+  const { auth, rpc } = client(false, from);
+  rpc.mockReturnValue({ data: [ownedReview] });
+
+  await expect(Promise.all([
+    updateEntry({ id, date: "2026-11-26", broker: "SAMPLE", bahtPaid: 100, fee: 0, kyatPromised: 15000, kyatReceived: 0 }, "cloud"),
+    publishBrokerReview(key, draft, true, null),
+  ])).resolves.toEqual([undefined, ownedReview]);
+  expect(auth.signInAnonymously).toHaveBeenCalledOnce();
+  expect(from).toHaveBeenCalledExactlyOnceWith("entries");
+  expect(eq).toHaveBeenCalledExactlyOnceWith("id", id);
+  expect(update).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ kyat_received: 0 }));
+});
 
 it("uses the withheld broker key and does not sign in to read", async () => {
   const { auth, rpc, abortSignal } = client(false);
