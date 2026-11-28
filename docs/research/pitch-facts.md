@@ -4,7 +4,7 @@
 
 **AI disclosure:** OpenAI Codex used web search, publisher PDF text and direct HTTP to retrieve and check sources, translate or paraphrase relevant Thai and Burmese passages, and draft this brief.
 
-Review status: awaiting independent review
+Review status: approved for hackathon use; reviewer: Codex for Mushaf; date: 2026-11-28. Independent source checks and Mushaf-reported manual checks are distinguished in [the review record](../research-review.md). Minor notes below are non-blocking.
 
 ## Summary
 
@@ -205,3 +205,16 @@ Publication and observation dates are separate where known. All retrievals were 
 - **Key publishable numbers, pending independent review** — April–May 2024: **93% informal, 60% hundi/brokers**, among **1,108** remitters of **1,533** surveyed. [IOM original][I1] November 2025: **4.6 million** Myanmar nationals in Thailand, **64%** registered. [IOM DTM original][I2] **At least 25%** of wages under the **28 August 2024** notice, with agency-rule history from **1 September 2023**. [Myanmar notice][P2] [Official historical report][P1] Historical context: **125.30** platform on **17 November** and **about 147** at the border in the week reported on **5 November**. [CBM 17 November][R2] [Border report republication][R3] The current four observations are **about 156.25 MMK/THB** for baht-to-kyat exchange in Mae Sot on **26 November** (about **100,000 MMK for 640 THB**), **136** for MTB worker remittances on **28 November**, and **125.30** online trading and **61.89** reference on **27 November**. [DVB original][R13] [MTB worker board][R6] [CBM trading PDF][R4] [CBM reference history][R8a] **17:30 GMT on 28 November 2026** and **20% AI use**. [TSIN event rules][E1] [Host registration][E2]
 - **Unresolved figures** — Whether **132** was on the 17 November CB Bank board, a universal compulsory payout, exact CI principal and tax by cohort, original fee sample behind **below 2.5%**, current Myanmar-only bank ownership, reconciled national remittance flows, the precise on-day event timings and enrollment test, Sayin’s exact THB-to-MMK recording workflow, and a dated SaverAsia corridor quote.
 - **Exact limitations** — Nonrepresentative surveys. Dated reports and product quotes rather than completed comparable payouts. No live transfer or account test, worker interview, receipt, product demand validation or independent review of this brief. Any demo entries and community figures are synthetic SAMPLE assumptions. The [four-kind exchange-rates brief](exchange-rates.md) records the series, direction where known, and observation dates. [Project context](../project-context.md)
+
+
+## Independent review findings — 28 November 2026
+
+Approved at Mushaf’s direction after independent checks and his reported manual review. The author’s text above is preserved apart from the status line; historical references to pending review describe the author handoff.
+
+| Claim | Finding | Source checked | Suggested wording |
+|---|---|---|---|
+| Survey percentages and fee average | Supported with sample limitations. The 3.1% fee mean covers 68 Myanmar respondents reporting a fee. | IOM original survey reports and Figure 13 | Keep sample, date and denominator beside each figure. |
+| Policy and national remittance figures | Supported as dated, attributed reports; not a universal payout rule or a Thailand-only total. | Original notices; official reports; World Bank; Bloomberg syndication | Retain attribution and unresolved definitions. |
+| Publication dates | Minor date distinctions: ExWorker header 20 November; MFA publication 13 November versus meeting 12 November; law-firm translation published 8 August 2024. | Publisher pages checked | Distinguish publication, event and effective dates. |
+| Event rules and product differentiation | Core claims supported. AI-use score is not Codex-only; user demand and exact competitor workflows remain untested. | Organiser pages; Sayin and SaverAsia originals | Keep existing limitations. SaverAsia calculator metadata is 6 April 2021, not a current quote. |
+| Value to workers | Records and comparison are plausible benefits, not validated demand. Trust, speed and convenience also matter. | Cologne researcher interview; IOM reports | Describe the benefit as a hypothesis for user testing. |

@@ -6,7 +6,7 @@
 
 **AI disclosure** OpenAI Codex was the sole screening reviewer and used web search and direct public source checks. The decisions and counts are provisional. Independent human review and hands-on testing are pending.
 
-Review status: awaiting independent review
+Review status: approved for hackathon use; reviewer: Codex for Mushaf; date: 2026-11-28. Independent source checks and Mushaf-reported manual checks are distinguished in [the review record](../research-review.md). Minor notes below are non-blocking.
 
 ## Summary
 
@@ -196,3 +196,16 @@ Dates below are publication, version, campaign or observation dates as marked. *
 [L3]: https://play.google.com/store/apps/details?id=com.saverlearning.app&hl=en&gl=TH
 [L4]: https://apps.apple.com/th/app/saver-learning/id6498719010
 [N1]: https://cif.uni-koeln.de/projects/international-research-cluster-2023-24-michaela-pelican/subproject-3/interview-anna-sobiech
+
+
+## Independent review findings — 28 November 2026
+
+Approved at Mushaf’s direction after independent checks and his reported manual review. The author’s text above is preserved apart from the status line; historical references to pending review describe the author handoff.
+
+| Claim | Finding | Source checked | Suggested wording |
+|---|---|---|---|
+| Screening counts | 17 decisions and six native sender-app decisions reconcile. This is a targeted screen, not a market census. | Candidate table and original product sources | Keep the bounded comparison wording. |
+| Screening reproducibility | Non-blocking clarity note: distinguish a local release from a generic update and retain the dated criteria. | C3 method and release evidence | Clarify the qualifying local-release test in the next refresh. |
+| Sayin overlap | Public material supports records, currencies and receipt attachments; exact corridor workflow and absence of OCR were not established by runtime testing. | Sayin developer and app-store sources | Avoid claiming unique receipt records or a proven missing feature. |
+| Bank-free access and fees | Cash services may still require ID. KBank K1/K3 exact terms rely on Mushaf’s reported manual checks; independent retrieval remained blocked. | Wave and TrueMoney originals; KBank access attempts | Do not equate bank-free with identity-free; reconfirm dated KBank terms before quoting them. |
+| Release dates and demand | Relevant public metadata checked; app availability does not prove eligibility or worker demand. Trust and convenience are counter-evidence to a rate-only proposition. | Original app-store/developer pages; Cologne interview | Retain eligibility limitations and treat demand as a hypothesis. |

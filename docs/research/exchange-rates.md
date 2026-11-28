@@ -6,7 +6,7 @@
 
 **AI disclosure** — OpenAI Codex searched and read public sources using its web tool and curl, checked the Burmese quote wording and CBM’s API data, and wrote and checked this brief.
 
-Review status: awaiting independent review
+Review status: approved for hackathon use; reviewer: Codex for Mushaf; date: 2026-11-28. Independent source checks and Mushaf-reported manual checks are distinguished in [the review record](../research-review.md). Minor notes below are non-blocking.
 
 ## Summary
 
@@ -73,3 +73,15 @@ The synthetic `01-printed-slip.jpg` case is dated **22 November 2026**. The seed
 [mekong]: https://mekongnewsmm.com/%E1%80%94%E1%80%B1%E1%80%B7%E1%80%85%E1%80%A5%E1%80%BA%E1%80%9E%E1%80%90%E1%80%84%E1%80%BA%E1%80%B8/34866/
 [isp]: https://www.ispadvisory.com/wp-content/uploads/2026/09/Myanmar-Formalizing-Worker-Remittances-from-Thailand-1-final.pdf#page=3
 [labour]: https://www.moi.gov.mm/moi%3Aeng/news/15325
+
+
+## Independent review findings — 28 November 2026
+
+Approved at Mushaf’s direction after independent checks and his reported manual review. The author’s text above is preserved apart from the status line; historical references to pending review describe the author handoff.
+
+| Claim | Finding | Source checked | Suggested wording |
+|---|---|---|---|
+| Four seed observations | Confirmed dated values and arithmetic; observations are different products and dates. | DVB 26 November; MTB 28 November; CBM 27 November trading PDF and reference API | Keep dates, series and direction visible; do not present a guaranteed attainable rate. |
+| Border quote direction | 640 THB buys about 100,000 MMK, implying 156.25 MMK/THB; the reverse-side headline is different. | DVB original report | Retain the explicit conversion direction. |
+| CBM series and missing dates | Trading and reference series differ. Empty API arrays do not establish market inactivity. | Original CBM PDFs and daily reference responses | Retain separate series and missing-data caveats. |
+| Historical and sample observations | Historical sources checked; approximate dates and unspecified sides remain limited. Synthetic examples are not real transfers. | Listed historical border reports, bank pages and sample annotations | Keep historical context separate from current observations and label demo entries SAMPLE. |
