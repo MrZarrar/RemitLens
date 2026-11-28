@@ -40,6 +40,7 @@ export function PassbookView({ d, lang, sample }: { d: Dictionary; lang: Languag
     {entries.length > 0 && <section className="cover" aria-label={d.passbookTitle}>
       <p className="cover-label">{d.totalBahtSent}</p>
       <p className="cover-number">{formatNumber(totals.bahtSent, 0)} <span className="unit">THB</span></p>
+      <p className="cover-pending">{d.fieldFee}: {formatNumber(totals.feesBaht)} THB · {d.totalPaid}: {formatNumber(totals.bahtSent + totals.feesBaht)} THB</p>
       <div className="cover-split">
         <div>
           <p className="cover-label">{d.totalKyatReceived}</p>
@@ -47,10 +48,12 @@ export function PassbookView({ d, lang, sample }: { d: Dictionary; lang: Languag
           {totals.kyatPromisedPending > 0 && <p className="cover-pending">+ {formatNumber(totals.kyatPromisedPending, 0)} MMK {d.promisedNotConfirmed}</p>}
         </div>
         <div>
-          <p className="cover-label">{d.totalDifference}</p>
-          <Difference d={d} value={totals.rateDifferenceKyat} />
+          <p className="cover-label">{d.totalDifferenceWithFees}</p>
+          <Difference d={d} value={totals.totalDifferenceKyat} />
         </div>
       </div>
+      {totals.kyatPromisedPending > 0 && <p className="cover-pending">{d.provisionalComparison}</p>}
+      {totals.entriesWithoutBenchmark > 0 && <p className="cover-pending">{d.missingComparisons.replace("{count}",String(totals.entriesWithoutBenchmark))}</p>}
       <p className="cover-label cover-scale-label">{d.yourAverage}: <b>{formatNumber(totals.averageRate, 1)}</b></p>
       <RateScale d={d} benchmarks={coverBenchmarks} marks={[{ label: d.scaleYou, rate: totals.averageRate, strong: true }]} />
     </section>}

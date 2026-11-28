@@ -53,7 +53,7 @@
   "totalDifference": "Difference from the border rate",
   "kyatPerBaht": "kyat per baht",
   "promisedNotConfirmed": "promised, not yet confirmed",
-  "benchmarkNote": "Border rate about 147.06 kyat per baht (report of 5 Nov 2026). Bank worker rate 132 (CB Bank, 17 Nov 2026).",
+  "benchmarkNote": "Historical context: border about 156.25 MMK/THB (DVB, 26 Nov 2026); worker rate 136 (MTB, 28 Nov 2026). Different dates, not guaranteed offers.",
   "communityTitle": "Broker rates near you",
   "medianRate": "Median rate paid",
   "reports": "reports",
@@ -87,5 +87,10 @@
   "readonlySamples": "Sample preview only. Add a payment to save your own entry.",
   "leaveDraft": "Leave this entry? Your unsaved changes will be lost.",
   "viewDetails": "View details",
-  "totalPaid": "Total baht paid"
+  "totalPaid": "Total baht paid",
+  "totalDifferenceWithFees": "Benchmark difference, including fees",
+  "provisionalComparison": "Provisional comparison: includes amounts promised but not yet received.",
+  "missingComparisons": "{count} entries have no dated benchmark and are excluded from the comparison.",
+  "benchmarkContext": "Dated context only, not a guaranteed offer or recoverable loss.",
+  "noBenchmark": "No benchmark available for this date."
 }

@@ -23,7 +23,7 @@ export function BenchmarkNote({ d, lang, benchmarks }: { d: Dictionary; lang: La
   const describe = (label: string, rate?: Rate) => rate &&
     `${label} ${formatNumber(rate.kyatPerBaht)} (${[rate.sourceName, formatDate(rate.effectiveOn, lang)].filter(Boolean).join(", ")})`;
   const text = [describe(d.scaleBorder, benchmarks.border), describe(d.scaleBank, benchmarks.bank)].filter(Boolean).join(". ");
-  return text && <p className="benchmark-note">{text}</p>;
+  return <p className="benchmark-note">{text || d.noBenchmark} {d.benchmarkContext}</p>;
 }
 
 // One line from the bank rate to the border rate; marks show where a rate sits on it.

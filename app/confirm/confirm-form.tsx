@@ -13,6 +13,7 @@ import { takeExtractResult } from "@/lib/extraction/handoff";
 import type { Confidence, ExtractResponse, ProposalField } from "@/lib/extraction/schema";
 import { Icon } from "../components/line-icon";
 import { BenchmarkNote, benchmarksFor, RateScale } from "../components/rate-scale";
+import { PaymentBreakdown } from "../components/payment-breakdown";
 import { Difference, SampleBadge, Stamp } from "../components/ui";
 
 type NumberKey = "bahtPaid" | "fee" | "kyatPromised" | "kyatReceived";
@@ -167,6 +168,8 @@ export function ConfirmForm({ d, lang, manual = false }: { d: Dictionary; lang: 
         </>}
       </div>}
 
+      <PaymentBreakdown d={d} principal={Number.isFinite(baht) ? baht : null} fee={Number.isFinite(num("fee")) ? num("fee") : null}
+        promised={Number.isFinite(promised) ? promised : null} received={Number.isFinite(received) ? received : null} />
       <section className="result" aria-live="polite" aria-atomic="true">
         <div className="result-top">
           <div>
