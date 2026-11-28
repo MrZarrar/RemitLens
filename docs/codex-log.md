@@ -1,8 +1,11 @@
 # Codex contribution log
 
-Log concrete coding, tests, debugging, research and review, including corrections and limitations. Never describe copied evidence as a new result. Use of Codex is 20% (check) of the score; T1 re-checks that figure.
+Log the changes Codex helped make and the checks that caught errors. TSIN assigns 20% of the score to effective use of AI. The event registration asks teams to show how Codex contributed. Both pages were checked on 28 November 2026. [TSIN judging criteria](https://tsin-openai-hackathon.vercel.app/#judging) · [Event registration](https://luma.com/pq9gt2z0)
 
 | Date | Developer | What Codex did |
 |---|---|---|
 | 2026-11-28 | Mushaf | S1: read the supplied references, challenged unsupported demand/loss claims, discussed scope and drafted the approved project context. No fresh external fact-check or app validation was performed. |
 | 2026-11-28 | Mushaf | S2: cloned the private repository preserving its initial commit; prepared docs, ownership board, pinned research-tool installer, launch presets and unchanged synthetic starting material. Validated two live installer runs, exact pinned files, relative links, custom-skill preservation, symlink-parent refusal, 54 unchanged import hashes, document/config/ignore checks and a secret-pattern scan. `codex review --uncommitted` found no actionable defects. No app code or npm verification exists yet. |
+| 2026-11-28 | Tolga | T0. Reused the installer from `410e0cc`. Two runs produced the same digest across 464 installed files. The named upstream paths were ignored and a project-owned skill path remained trackable. Confirmed a Node 22 runtime and completed the read-only Codex preflight. |
+| 2026-11-28 | Tolga | T1. GPT-6.2 Sol at medium effort researched the [pitch claims](research/pitch-facts.md), [rate observations](research/exchange-rates.md) and [competitors](research/competitors.md). Review caught a later worker-rate date on the bank’s English page and two counter services that needed separate app decisions. Checked the direction of the border quote, the four seed rows and all 17 screening decisions. M1 independent review is pending. |
+| 2026-11-28 | Tolga | The Codex diff review identified four corrections. The board now opens M1 at author handoff. The pitch brief records the organiser’s configured submission form. The screen marks DeeMoney’s own cash-counter route unclear. The rate brief keeps the 22 November sample slip separate from the later observations and describes a dated SAMPLE manual-entry comparison. |

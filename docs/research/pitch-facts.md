@@ -1,201 +1,207 @@
-# T01 — Pitch claim fact-check
+# R1 — Pitch claim fact-check
 
-**Date:** 17 November 2026. **Mode:** fact-check. **Status:** reviewed by Claude on 17 November 2026.
+**Evidence cutoff and retrieval date:** 28 November 2026, London time. **Mode:** deep-research fact-check.
 
-**AI Disclosure:** This brief was produced with AI-assisted research tools. All findings are verified against cited sources. Prepared by **OpenAI Codex (GPT-6 Astra), directed and reviewed by Claude**. **Review status:** Claude checked the slide-critical figures against the original PDFs and confirmed them: R1 p. 2 (as of November 2025, 4.6 million Myanmar nationals, 64% registered with the Department of Employment, 36% irregular); R5 (sample of 1,533; 1,108 sent remittances; 93% informal channels, 60% hundi or brokers, 37% formal); R12 (Khaosod, 6 Nov 2026, labour minister's opposition); R10 (Notification 108/2024 text). Other sources were not individually re-checked. Unconfirmed propositions are excluded from slide wording and recorded below.
+**AI disclosure:** OpenAI Codex used web search, publisher PDF text and direct HTTP to retrieve and check sources, translate or paraphrase relevant Thai and Burmese passages, and draft this brief.
 
-## Method and limits
+Review status: awaiting independent review
 
-I searched the web for each claim and opened the original reports, notices and articles where accessible. Searches combined the claimed numbers, report titles, organisations and dates. Citations below identify publication dates separately from measurement dates. “Undated” means a publication date could not be established; it does not mean published today. All retrievals were on 17 November 2026. No interviews or transaction-level validation were performed.
+## Summary
 
-The verdicts assess the original wording. A finding can be verified as **a reported statement** without independently validating the underlying administrative data. Source tiers and limitations appear in the reference register. Source quotations are avoided; slide text is proposed wording, not a quotation from a source.
+The strongest problem evidence is a targeted IOM sample. Of the 1,108 respondents who had sent money in the preceding year, 93% reported using informal channels and 60% reported using hundi or brokers. Myanmar’s published requirement is at least 25% of wages through approved channels. Thai objections and consultations were followed by a 27 November spot check at two CI centres where sampled applicants submitted transfer proof. The search found no enacted suspension or replacement. The latest verified Mae Sot border observation was about 156.25 kyat per baht for baht-to-kyat exchange on 26 November. [I1] [P2] [P6] [R13]
 
-## 1a. “Thailand hosts nearly 3 million Myanmar migrant workers”
+## Scope and checks used
 
-**Verdict: Partly true: reword.**
+I checked the 14 marked values and conditions in [project context](../project-context.md), the adjacent deck, build and track claims, and the previous pitch brief’s claims. The marked inventory is April–May 2024, 93% and 60% (survey); September 2026 and 2.5% (fee); 25% and September 2023 (wage rule); about 125, 17 November 2026 and about 147 (rates); 20%, 17:30 GMT, Saturday 28 November 2026 and current enrollment for every member (event). The copied briefs supplied leads. Searches combined exact titles, figures and terms in English, Thai and Burmese. They covered IOM/DTM surveys and population estimates, Thai work-permit statistics, the Bank of Thailand fee citation, Myanmar labour notices, Thai and Myanmar government statements, the CI controversy, and dated bank and border rates. For late developments I searched publication windows covering 18–24 and 25–28 November, including variants of “25%”, “CI”, “tax”, “waiver/suspension”, “exchange rate”, “ส่งเงินกลับประเทศ” and “လွှဲငွေ”. For the event I checked the TSIN event site, its registration listing and the TSIN domain linked from registration. I preferred original text and tried publisher alternatives, syndication and institutional mirrors where access failed. This was targeted desk research through retrieval on the cutoff date.
 
-**Best source:** IOM, *SSEA Route, May–August 2026*, published **2026**, exact release day not established; international organisation. Its November 2025 estimate is **4.6 million Myanmar nationals**, with **64% registered with Thailand’s Department of Employment** and **36% in irregular situations**. Multiplying the rounded figures gives approximately **2.94 million registered people** and **1.66 million in irregular situations**. These are calculations, not exact administrative counts. The report says registration data had not been publicly updated since November 2025. [R1]
+Grades apply to the stated finding. **A** is direct evidence for a published rule, schedule, quote or measurement as defined by the source. **B** supports an attributed or scoped claim. **C** is limited evidence, suitable for attributed background or identifying a dispute. IOM survey evidence is descriptive. The government and organiser sources establish what those parties published or reported. Banks and vendors describe their own products. ISP advocates remittance reform. The unauthenticated Semantic Scholar lookup returned HTTP 429, so reference verification used opened original sources and identified mirrors. Journal checks apply only to the academic source used to trace the fee citation.
 
-An older IOM brief gives **4.1 million nationals, including 2.3 million registered workers**, as of December 2023. These figures describe different dates and populations, not competing estimates of the same current workforce. Prefer R1 for recency. Neither resident total is a count of employed or unbanked workers. [R1] [R2]
+## Workers, channels and fees
 
-**Safe slide wording:** “IOM’s November 2025 estimate implies nearly 3 million registered Myanmar workers in Thailand, within a wider population of 4.6 million Myanmar nationals.” [R1]
-
-## 1b. “…the largest migrant corridor in Southeast Asia”
-
-**Verdict: Partly true: reword with attribution.**
-
-**Best sources:** IOM’s *Thailand Response Plan, September 2023–August 2024* calls it the region’s largest country-to-country migration corridor, citing the *World Migration Report 2022*. ISP’s **September 2026** brief describes it as the largest single migrant-worker corridor. Retain attribution: a fresh 2026 ranking was not independently checked. [R3] [R4]
-
-**Safe slide wording:** “IOM describes Myanmar–Thailand as Southeast Asia’s largest country-to-country migration corridor.” [R3]
-
-## 2. “93% of their remittances move through unlicensed brokers”
-
-**Verdict: Partly true: reword.**
-
-**Best source:** IOM’s original *Cross-border Remittances between Thailand and Myanmar*, **2025 copyright / January 2025 file**, reporting **April–May 2024** fieldwork, pp. 3 and 7; international organisation. Its recommended citation confusingly uses 2024. [R5]
-
-The survey covered 1,533 people; 1,108 had remitted during the preceding year. Among remitters, **93% used informal channels**, **60% used hundi/brokers**, and **37% used formal channels**. Responses could overlap. Informal channels also included carrying money or paying someone to carry it. These are people’s channel choices, not shares of money. Sampling targeted selected provinces and four southeast Myanmar origin regions; it is explicitly nonrepresentative. Prefer the original over Thai PBS. [R5] [R6]
-
-**Safe slide wording:** “In IOM’s April–May 2024 sample, 93% of Myanmar remitters used informal channels; 60% used hundi or brokers.” [R5]
-
-## 3. “Almost none have a Thai bank account”
-
-**Verdict: Unverified: do not use.**
-
-**Best sources:** IOM, *Fostering Financial Empowerment*, **2024**, pp. 17–21 and 37–39; and KBank’s savings-account requirements, **undated**. [R7] [R8]
-
-IOM’s January–February 2023 snowball sample covered 325 Cambodian, Lao and Myanmar workers: **19% held Thai accounts; 51% of those account holders were Myanmar nationals**. Neither percentage is Myanmar’s national ownership rate. Reported barriers included documents, language, knowledge and perceived lack of need; some applicants needed employer assistance. [R7]
-
-KBank’s current public list requires a passport, non-immigrant visa, home-country identification and purpose-of-stay evidence such as a work permit. It permits requests for additional documents. This establishes one bank’s published conditions, not a legal ban on migrants banking or a rule followed identically by every branch. [R8]
-
-**Safe slide wording:** “Missing documents can block access to a Thai bank account.” [R7] [R8]
-
-## 4. “Since late 2023 the regime forces workers to route 25% of salary through regime-controlled banks at an artificially inflated exchange rate”
-
-**Verdict: Partly true: reword.**
-
-**Best sources:** AMRO, **23 July 2024**, §III; Myanmar Ministry of Labour Notification 108/2024, dated **28 August 2024**, posted **6 September 2024**; ISP, **September 2026**, pp. 5–6. [R9] [R10] [R4]
-
-- **Start and scope:** AMRO dates the directive to **1 September 2023**, describing agreements required of Myanmar overseas workers under MoU arrangements. The later notification addresses Myanmar migrant workers abroad generally. These support an earlier directive followed by a broader published notice, rather than a rule first introduced in 2024. [R9] [R10]
-- **Channels and enforcement:** The notification requires at least 25% of wages, monthly or aggregated quarterly, sent to families or workers’ own accounts. It permits official banks, authorised Remittance Business Licence services and international services linked to banks. It requires receipts and links noncompliance to overseas employment, OWIC and passport-renewal restrictions. “Regime-controlled banks only” is too narrow. [R10]
-- **Exchange-rate direction:** An overvalued kyat means fewer kyat per baht for the recipient. AMRO already distinguished the reference rate from higher worker-remittance rates in 2023–24. Do not equate all official transfers with the reference rate. [R9]
-- **2026 evidence:** ISP derives **120 MMK/THB** from August bank USD quotes, not Thai app quotes. Its **30 August** TrueMoney observation implies **127.2 MMK/THB**. Mandatory-transfer applicability remains unverified. [R4]
-- **Disagreement:** The Irrawaddy’s **16 October 2026** Burmese report includes a worker’s account of **60 MMK/THB**, against over **130** outside banks. This is evidence of an allegation, not a verified payout or universal tariff. Prefer identifiable product quotes over this anecdote; CI-specific application remains unresolved. [R11] [R4]
-
-**Safe slide wording:** “Myanmar requires overseas workers to remit at least 25% of wages through approved channels. The rule dates to September 2023; conversion rates vary by channel.” [R9] [R10] [R4]
-
-**Reviewer note (Claude, 17 Nov 2026):** the T02 brief adds evidence that sharpens this. ISP p. 3 states that the mandated conversion for the 25% requirement uses the central bank's online rate, not the better Worker Remittance Rate, and CB Bank's own page for 17 Nov 2026 shows online trading at about 125 kyat per baht against a Worker Remittance Rate of 132. Border quotes in early November 2026 were about 147. A stronger, still sourced line: “ISP reports the mandatory 25% is converted at the central bank's online rate: about 125 kyat per baht on 17 November 2026, against about 147 at the border.” Keep ISP's claim attributed: no completed transaction confirms it. See `exchange-rates.md`.
-
-## 5. “On 6 November 2026 Thailand pushed back on the remittance rule”
-
-**Verdict: Verified**, with a named actor and a distinction between objection and policy change.
-
-**Best sources:** Khaosod English, **6 November 2026** and **13 November 2026**; established news. [R12] [R13]
-
-- **6 November:** Thailand’s labour minister publicly opposed the 25% requirement and the demand for three to six months of payslips for CI documents. He reported two rounds of talks with Myanmar’s ambassador and preparation of a formal objection, but insisted CI centres remain. This was government opposition, not merely opposition-party criticism. [R12]
-- **Separate 6 November story:** The Irrawaddy’s publisher feed confirms its boycott article and date. The full English article returned 403, so its detailed assertions are not used here. [R14]
-- **12 November event, reported 13 November:** Thailand’s foreign minister raised exchange-rate losses in talks with Myanmar’s leadership. Khaosod reports that Min Aung Hlaing said he would consult the Labour Ministry and central bank. That is not evidence that the rule was repealed or a new rate implemented. [R13]
-
-**Safe slide wording:** “On 6 November 2026, Thailand’s labour minister opposed Myanmar’s 25% remittance requirement while retaining CI centres.” [R12]
-
-## 6. “Cambodian and Lao workers face the same bank-account barrier”
-
-**Verdict: Partly true: reword.**
-
-**Best sources:** IOM **2024**, pp. 33–39; KBank, **undated**. [R7] [R8]
-
-The IOM sample documents low banking access across these groups. Informal channels appear in both corridors, but Cambodian remitters commonly used formal payment operators, especially Wing; Lao remitters commonly used cash carriers. This does not establish identical barriers or Myanmar-like broker dependence. KBank’s published foreigner documentation conditions are not Myanmar-specific. [R7] [R8]
-
-**Safe slide wording:** “Cambodian and Lao workers also face financial-access barriers, but their remittance channels differ.” [R7] [R8]
-
-## 7. October 2026 CI rule: 6,000 baht remittance proof plus 2% income tax
-
-**Verdict: Partly true: reword as a reported CI requirement.**
-
-**Best sources:** The Irrawaddy, Burmese report, **16 October 2026**; Myanmar International TV, **31 October 2026**. [R11] [R15]
-
-The Irrawaddy reports centres opening **14 October**, requiring proof of **6,000 baht** in family remittances for three months and **1,800 baht** annual tax, described as 2%. It attributes the conditions to the labour attaché’s office and a ministerial statement on **10 October**. It describes a CI cohort whose work permission expires **11 December 2026**. This is a paraphrase of the Burmese text, not a certified translation. [R11]
-
-State broadcaster MITV independently reports the **30 October meeting**, the **14 October opening**, and requirements for **one year’s tax evidence and three months’ remittances**. It does not specify 6,000 baht or 2%. The underlying attaché notice was not retrieved. Therefore retain attribution for the exact amounts and do not apply them universally. Remittance principal sent to a family is distinct from tax and document fees. [R15] [R11] [R10]
-
-**Safe slide wording:** “October 2026 reporting says CI applicants must show 6,000 baht in official remittances and payment of a year’s 2% income tax.” [R11]
-
-## 8. “Hundi brokers charge about 2.5%”
-
-**Verdict: Partly true: reword.**
-
-**Best sources:** ISP **September 2026**, p. 3 and §3.1; Thai PBS World **24 September 2026**. The publisher is **Institute for Strategic Policy**, Bangkok, with the Nelson Mandela Center—not ISP-Myanmar. [R4] [R6]
-
-ISP’s table attributes **less than 2.5%** to the Bank of Thailand; its prose and Thai PBS round to about 2.5%. Measurement date is unverified. It is a fee benchmark, not an all-in cost. [R4] [R6]
-
-For comparison, IOM’s 2023 sample reported **3.1% average fees for Myanmar remitters**, across channels. Different samples and definitions prevent treating the figures as a trend; neither warrants a universal broker fee. [R7]
-
-**Safe slide wording:** “ISP’s September 2026 brief cites hundi fees around 2.5%, excluding exchange-rate effects.” [R4]
-
-## 9. “Myanmar migrant remittances totalled about US$5.6 billion in 2025”
-
-**Verdict: Partly true: reword with regime-data attribution.**
-
-**Best source:** Bloomberg report republished by The Star, **15 May 2026**; established news reporting non-public regime data. [R16]
-
-The article attributes **US$5.6 billion in 2025** to **finance-ministry data seen by Bloomberg**, not a labour-minister quotation. It concerns Myanmar’s overall worker-remittance inflows, not Thailand alone. Its underlying dataset is unavailable for independent checking. [R16]
-
-**Different figure:** The World Bank’s **December 2025** monitor, p. 29, reports roughly **US$2.1 billion for FY2024/25**, a 46% rise. Prefer the World Bank for a documented fiscal-year macroeconomic estimate; use US$5.6 billion only as attributed regime data. Period and potentially coverage differ. The evidence does not reconcile the totals or show that their difference measures informal remittances. [R17] [R16]
-
-**Safe slide wording:** “Regime finance-ministry data reported by Bloomberg put Myanmar’s worker remittances at US$5.6 billion in 2025.” [R16]
-
-## References and source grading
-
-Grades describe fitness for the stated claim: **A** = strong for its own data or policy text; **B** = useful with scope limits; **C** = attribution required. IOM surveys are descriptive evidence (design level VI), not nationally representative censuses. News, policy briefs and notices are documentary evidence, not experiments; the experimental hierarchy is not a meaningful ranking for whether a minister made a statement. No cited source is presented as peer-reviewed research. Journal/predatory-publication checks were therefore not applicable. Semantic Scholar API verification was unavailable; verification used web retrieval.
-
-| ID | Working URL and publication date | Tier; grade and relevant limits |
+| Pitch claim | Verdict and evidence | Exact slide wording |
 |---|---|---|
-| R1 | [IOM, SSEA Route factsheet, May–August 2026](https://dtm.iom.int/sites/g/files/tmzbdl1461/files/reports/RBA%20Factsheet_South%20and%20South-East%20Asia_May_August_2026.pdf?iframe=true), **2026**, release day unconfirmed, p. 2 | International organisation; B. November 2025 stock estimate; underlying IOM methodology/data described as internal. |
-| R2 | [IOM, Myanmar Migrant Workers in Ranong and Tak](https://thailand.un.org/sites/default/files/2026-02/rapid-assessment_lmi_29-july-2025.pdf), **July 2025**, p. 1 | International organisation; B. Historical national figures, not a 2025 census. |
-| R3 | [IOM, Thailand Response Plan for Cross-border Flows](https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/2024-07/iom-thailand-myanmar-appeal_2023.pdf), **September 2023–August 2024 plan**, exact publication day unstated, p. 1 | International organisation; B for attributed corridor description; older ranking basis. |
-| R4 | [ISP / Nelson Mandela Center, Formalizing Myanmar Worker Remittances from Thailand](https://www.ispadvisory.com/wp-content/uploads/2026/09/Myanmar-Formalizing-Worker-Remittances-from-Thailand-1-final.pdf), **September 2026**; [publisher page](https://www.ispadvisory.com/formalizing-myanmar-worker-remittances-from-thailand/) | Think tank; B for synthesis, C for unverified fee provenance and mandatory-rate generalisation. Advocates migration/remittance reform. PDF text opened successfully via publisher link; screenshot retrieval failed. |
-| R5 | [IOM, Cross-border Remittances between Thailand and Myanmar](https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/2025-01/iom-thailand-cross-border-remittances_15.01.2025.pdf), **©2025**, January file; recommended citation says **2024** | International organisation; B. Targeted, nonrepresentative survey, April–May 2024. |
-| R6 | [Thai PBS World, Myanmar workers’ remittances still bypass banks](https://www.thaipbsworld.com/economy/558486), **24 September 2026** | Established news/public broadcaster; C. Page carries “ThaiPBS AI” byline; secondary summary, not independent survey evidence. |
-| R7 | [IOM, Fostering Financial Empowerment](https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/2024-06/pub2023-145-r-fostering-financial-empowerment-thailand-en.pdf), **2024**, exact day unstated | International organisation; B. January–February 2023 snowball sample; Swiss development funding disclosed. |
-| R8 | [KBank, Savings Account: foreigner documents](https://www.kasikornbank.com/en/personal/Account/Pages/savings.aspx), **undated**, checked 17 November 2026 | Primary bank rules; A for published requirements, not actual branch decisions. Commercial provider. |
-| R9 | [AMRO, Remittances in Myanmar: Recent Developments and Outlook](https://amro-asia.org/wp-content/uploads/2024/07/AMRO-Analytical-Note_Remittances-in-Myanmar-Recent-Developments-and-Outlook.pdf), **23 July 2024**, §III | International organisation; B. Historical policy/rate analysis, not 2026 payout evidence. |
-| R10 | [Ministry of Labour, Notification 108/2024](https://www.moi.gov.mm/moi:eng/news/15325), **28 August 2024**, posted **6 September 2024** | Primary/official notice via regime Ministry of Information; A for rule text, not proof of uniform enforcement. |
-| R11 | [The Irrawaddy, CI remittance-proof burden (Burmese)](https://burma.irrawaddy.com/news/2026/10/16/417071.html), **16 October 2026** | Established exile news; B for attributed requirements, C for individual rate allegation. Critical reporting on the regime; original notice absent. |
-| R12 | [Khaosod English, Thailand opposes Myanmar’s 25% remittance rule](https://www.khaosodenglish.com/news/2026/11/06/thailand-opposes-myanmars-25-remittance-rule-but-insists-ci-centres-must-stay/), **6 November 2026** | Established news; B. Direct report of minister’s remarks. |
-| R13 | [Khaosod English, Min Aung Hlaing pledges measures](https://www.khaosodenglish.com/featured/2026/11/13/min-aung-hlaing-pledges-measures-to-prevent-border-incidents-affecting-thailand/amp/), **13 November 2026** | Established news; B. Reports 12 November talks and commitments, not implementation. |
-| R14 | [The Irrawaddy publisher news feed](https://www.irrawaddy.com/feed/category/news), entry **6 November 2026**, “Over 2m Myanmar Migrants…” | Established exile news; C. Title/date verified only; full article blocked. Dynamic feed may move. |
-| R15 | [Myanmar International TV, Coordination Meeting](https://www.myanmaritv.com/news/coordination-meeting-proper-remittance-myanmar-migrants-earnings), **31 October 2026** | Primary/official state-media account; B for government’s stated requirements, not independent evaluation. |
-| R16 | [The Star / Bloomberg, Forced remittance rules pull in US$5.6bil](https://www.thestar.com.my/aseanplus/aseanplus-news/2026/05/15/myanmar-juntas-forced-remittance-rules-pull-in-us56bil), **15 May 2026** | Established news; C for underlying regime total. Non-public finance-ministry data, not independent audited inflows. |
-| R17 | [World Bank, Surviving, Not Thriving: Myanmar Economic Monitor](https://documents1.worldbank.org/curated/en/099120625204042781/pdf/P507203-7c4662b6-c1d8-4c3c-9b0c-d4835f2763cb.pdf), **December 2025**, p. 29 | International organisation; B. Fiscal-year macroeconomic estimate; does not validate regime calendar-year total. |
+| Nearly 3 million Myanmar migrant workers in Thailand | **Historical approximation only.** IOM estimated 4.6 million **Myanmar nationals residing in Thailand** in November 2025. It reported 64% registered with Thailand’s Department of Employment and 36% in irregular situations. The rounded inputs imply roughly 2.94 million registered people. IOM’s July 2025 assessment separately gives 4.1 million residents and 2.3 million registered workers for December 2023. Thai PBS World reported about 3.33 million Myanmar workers with active permits for September 2026. October 2026 secondary reporting cites 3,305,014 of 4,175,499 foreign nationals with permission to work. The October administrative original was unavailable. These are different dates and definitions. [I2] [I3] [I4] [I5] | “IOM estimated that 4.6 million Myanmar nationals lived in Thailand in November 2025. About 64% were registered with Thailand’s Department of Employment.” |
+| Largest migration corridor in Southeast Asia | **Verified as a dated description.** IOM’s 2023 annual report describes the corridor as the region’s largest country-to-country migration corridor. ISP’s September 2026 brief describes the largest single migrant-worker corridor. A current regional ranking was unavailable. [I6] [F1] | “IOM described Myanmar–Thailand as Southeast Asia’s largest country-to-country migration corridor in its 2023 annual report.” |
+| April–May 2024 survey, 93% informal, 60% hundi or broker | **Verified for the sample.** IOM surveyed 1,533 people. The channel analysis covers 1,108 who had sent money in the previous 12 months. Of those, 93% reported informal use, 60% hundi/brokers, 37% formal use and 27% more than one channel. The study purposively selected clusters with links to four southeast Myanmar origin areas and covered nine Thai provinces. Responses overlap. Hand-carrying and paying a carrier also counted as informal. [I1] | “In IOM’s April–May 2024 sample of 1,108 Myanmar remitters, 93% used informal channels and 60% used hundi or brokers. People could use more than one channel.” |
+| 93% of money went through unlicensed brokers | **False as stated.** The 93% and 60% measure people reporting use. They establish neither a share of cash flows nor the licensing status of every provider. The study estimated THB 24.3 million sent in the preceding year by the respondents, a sample total. [I1] | Omit. Use the sample wording above. |
+| Almost no Myanmar workers have Thai bank accounts | **Unverified as a national claim.** In IOM’s January–February 2023 snowball sample of 325 Cambodian, Lao and Myanmar workers, 19% reported holding a Thai bank account. Of those account holders, 51% were from Myanmar. The denominator for 51% is account holders across all three groups. [I7] | Omit the national percentage. |
+| Missing documents can block bank access | **Verified as a barrier.** IOM reports documentation and other barriers. KBank’s published savings-account requirements for foreigners include a passport, non-immigrant visa, home-country ID and proof of purpose in Thailand. The bank may ask for more documents. Western Union advertises in-person transfers from Thailand to Myanmar and lists identification requirements. A bank-account barrier alone cannot establish that formal remittance is inaccessible. [I7] [I8] [I9] | “Missing documents can make it hard to open a Thai bank account. Some formal remittance services accept in-person transfers.” |
+| Cambodian and Lao workers face the same barrier and rely on the same channels | **Partly supported.** The three-country IOM sample documents access barriers, with different channel use across groups. Cambodian respondents commonly used formal payment operators such as Wing. Lao respondents frequently used cash carriers. KBank’s published document list applies to foreigners generally. [I7] [I8] | “IOM found financial-access barriers across three migrant groups in Thailand, with different remittance channels by country.” |
+| ISP’s September 2026 brief says hundi fees are around 2.5% | **Verified as a cited benchmark.** ISP’s publisher lists 20 September 2026. Its p. 3 table says **less than 2.5%** of principal and attributes that estimate to the Bank of Thailand. Later prose rounds it to about 2.5%. A December 2022 journal article traces the same threshold to a 2013 Bank of Thailand regional paper. The original link did not yield that paper, and the underlying observation period and sample could not be verified. IOM’s January–February 2023 survey separately reports average fees of 3.1% for Myanmar remitters across channels. That is a different measure. The ISP fee figure excludes any exchange-rate effect and cannot be assumed for an individual transfer. [F1] [F2] [I7] | “A September 2026 policy brief cites a hundi fee benchmark below 2.5% of the amount sent, before exchange-rate effects. It is based on older evidence.” |
+| Remittances are 25% of each worker’s actual income | **Unsupported as behaviour.** The 25% is a policy threshold. IOM reports that 72% of remitters in its April–May 2024 assessment sent less than 25% of wages. The survey measured self-reported transfers under its own question and period. It does not adjudicate anyone’s compliance. [I1] [P1] [P2] | Omit the individual inference. |
+| Myanmar worker remittances totalled US$5.6 billion in 2025 | **Verified as an attributed national figure.** Bloomberg reported US$5.6bn for 2025, about 38% of Myanmar’s foreign inflows, from non-public finance-ministry data. The June 2026 World Bank monitor repeats the number and credits Bloomberg in footnote 20. It expresses the figure as 35% of export receipts and 37% of foreign financing needs. The December 2025 World Bank monitor separately reports about US$2.1bn in FY2024/25, up 46%. Periods and denominators differ, and the underlying figures cannot be reconciled here. Neither total measures Thailand alone or a typical worker’s transfers. [M1] [M2] [M3] | “Bloomberg reported that Myanmar finance-ministry data put nationwide worker-remittance inflows at US$5.6 billion in 2025.” |
 
-[R1]: https://dtm.iom.int/sites/g/files/tmzbdl1461/files/reports/RBA%20Factsheet_South%20and%20South-East%20Asia_May_August_2026.pdf?iframe=true
-[R2]: https://thailand.un.org/sites/default/files/2026-02/rapid-assessment_lmi_29-july-2025.pdf
-[R3]: https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/2024-07/iom-thailand-myanmar-appeal_2023.pdf
-[R4]: https://www.ispadvisory.com/wp-content/uploads/2026/09/Myanmar-Formalizing-Worker-Remittances-from-Thailand-1-final.pdf
-[R5]: https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/2025-01/iom-thailand-cross-border-remittances_15.01.2025.pdf
-[R6]: https://www.thaipbsworld.com/economy/558486
-[R7]: https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/2024-06/pub2023-145-r-fostering-financial-empowerment-thailand-en.pdf
-[R8]: https://www.kasikornbank.com/en/personal/Account/Pages/savings.aspx
-[R9]: https://amro-asia.org/wp-content/uploads/2024/07/AMRO-Analytical-Note_Remittances-in-Myanmar-Recent-Developments-and-Outlook.pdf
-[R10]: https://www.moi.gov.mm/moi:eng/news/15325
-[R11]: https://burma.irrawaddy.com/news/2026/10/16/417071.html
-[R12]: https://www.khaosodenglish.com/news/2026/11/06/thailand-opposes-myanmars-25-remittance-rule-but-insists-ci-centres-must-stay/
-[R13]: https://www.khaosodenglish.com/featured/2026/11/13/min-aung-hlaing-pledges-measures-to-prevent-border-incidents-affecting-thailand/amp/
-[R14]: https://www.irrawaddy.com/feed/category/news
-[R15]: https://www.myanmaritv.com/news/coordination-meeting-proper-remittance-myanmar-migrants-earnings
-[R16]: https://www.thestar.com.my/aseanplus/aseanplus-news/2026/05/15/myanmar-juntas-forced-remittance-rules-pull-in-us56bil
-[R17]: https://documents1.worldbank.org/curated/en/099120625204042781/pdf/P507203-7c4662b6-c1d8-4c3c-9b0c-d4835f2763cb.pdf
+## Wage rule and developments through 28 November
 
-## Final slide table
+| Pitch claim | Verdict and evidence | Exact slide wording |
+|---|---|---|
+| Myanmar requires at least 25% of wages through approved channels, dating to September 2023 | **Verified with a scope distinction.** An official state-media report on 18 September 2023 describes the agency-worker standard contract from **1 September 2023**, with 25% of monthly basic wages sent to families through official channels. An 8 September statement from the opposition labour ministry attributes the instruction to a letter dated **30 August 2023**. That letter date and the reported effective date refer to different steps. AMRO describes the 2023 requirement under MoU recruitment. Ministry of Labour Notification **108/2024**, dated **28 August 2024** and published **6 September 2024**, addresses Myanmar migrants working abroad. It specifies monthly or quarterly remittance, permits official banks, licensed remittance services and bank-linked international services, and directs workers to keep proof. It links noncompliance to restrictions on future overseas work, worker cards and passport renewal. It contains no THB conversion rate. [P1] [P2] [P3] [P14] | “Myanmar’s August 2024 notice requires overseas workers to send at least 25% of wages through approved channels. An agency-worker rule dates to September 2023.” |
+| The compulsory portion always converts at the central bank’s online rate | **Published attribution verified. Universal application unverified.** ISP p. 3 says the required portion uses the online rate instead of the worker-remittance rate. Notification 108/2024 supplies the channel requirement. Bank rate boards and CBM trading tables establish quotes and trading figures. They do not show how a payment accepted as CI or wage-remittance proof actually settled. [F1] [P2] [R2] [R5] [R6] | “A September 2026 policy brief reports that the mandatory portion uses the online trading rate. We could not verify what workers actually received.” |
+| October CI applicants must show THB 6,000 and pay 2% income tax | **Proof requirements verified as a government statement. Exact amounts disputed.** Myanmar state broadcaster MITV reported on 31 October that centres had opened 14 October and applicants needed evidence of one year’s minimum income tax and three months of family remittances. It gave no amounts. Hivos / EU SEE published a 19 November advocacy account citing English-language Irrawaddy reporting and alleging THB 6,000 remittance and 2% tax. Transborder News on 5 November reported a rights group’s letter citing THB 5,000 remittance proof. Khaosod on 6 November reported the Thai minister referring to three to six months of payslips. A separate 2024 MoU U-turn instruction reproduced by a law firm uses THB 6,000 for that earlier cohort. The distinct periods and cohorts prevent applying one number or duration to everyone. Family remittance principal, tax and CI charges are separate. [P4] [P5] [P7] [P8] [P12b] | “Myanmar state media reported in October 2026 that CI applicants were asked for three months of family remittance proof and a year of tax evidence.” |
+| Thailand opposed the rule on 6 November | **Verified as a public objection.** Khaosod reported that Thailand’s labour minister opposed the 25% requirement and retrospective payslip demands while keeping CI centres. He said an objection letter was being prepared. On 18 November, MGR and Siam Rath reported that the minister said a letter had been sent to Myanmar’s ambassador to discuss the issue. [P5] [P10] | “Thailand’s labour minister opposed Myanmar’s 25% requirement on 6 November 2026.” |
+| November diplomacy suspended the rule or changed the rate | **Unverified.** Thai and Myanmar foreign ministry accounts confirm a 12 November meeting and discussion of labour matters. Khaosod’s 13 November report says Thailand raised conversion losses and Myanmar’s leadership would consult labour officials and the central bank. A rights group separately proposed a CI pause and removal of the remittance condition. These are consultations and proposals. No public instrument or implemented settlement change was located. [P8] [P9] [P9c] [P10] | “Thai officials raised remittance concerns with Myanmar in November 2026. A policy change could not be verified.” |
+| An official November procedure establishes Thailand CI rules for all workers | **Wrong scope.** A 31 October state-media report describes a Department of Labour notice, effective 1 November, requiring returning overseas workers on leave to apply in person for reboarding permits. It reports proof of 25% of income remitted for three consecutive months and payment of 2% income tax. This is a Myanmar departure process for a stated cohort. [P15] | Omit as a Thai CI condition. |
+| November reporting proves wider enforcement or repeal | **Partial evidence for specific actions.** On 19 November, Myanmar Now reported that a union had lodged an ILO complaint about CI and the 25% rule. The public article opening attests to the report of a complaint. A 24 November recruitment-industry summary relayed a reported parent co-signature pledge for prospective overseas workers from 18 November. The original directive was unavailable. On 27 November, Thailand’s labour ministry reported that applicants sampled at two CI centres showed genuine remittance evidence and that inspectors found no claimed THB 1,200 extra fee among those checked. That inspection establishes the agency’s report of local practice. The wider percentage, all-centre enforcement and receipt pricing remain unresolved. [P6] [P11] [P13] | “Thailand’s labour ministry reported that sampled applicants at two CI centres showed remittance proof on 27 November 2026.” |
+| More than two million workers boycotted or rejected CI | **Unverified count.** Hivos / EU SEE reports a boycott campaign. The count and criteria for rejection could not be verified. [P7] | Omit the headcount. |
 
-These are proposed slide sentences, not source quotations. Keep the source and measurement date on the slide or in its notes.
+## Rates and the marked comparison
 
-| Claim | Verdict | Safe slide wording | Source |
-|---|---|---|---|
-| 1a. Nearly 3m workers | Partly true: reword | IOM’s November 2025 estimate implies nearly 3 million registered Myanmar workers in Thailand, within a wider population of 4.6 million Myanmar nationals. | R1 (2026) |
-| 1b. Largest corridor | Partly true: reword | IOM describes Myanmar–Thailand as Southeast Asia’s largest country-to-country migration corridor. | R3 (2023–24 plan) |
-| 2. 93% of money via brokers | Partly true: reword | In IOM’s April–May 2024 sample, 93% of Myanmar remitters used informal channels; 60% used hundi or brokers. | R5 (2025) |
-| 3. Almost none banked | Unverified: do not use | Missing documents can block access to a Thai bank account. | R7 (2024); R8 (undated) |
-| 4. Mandatory 25%, banks and rate | Partly true: reword | Myanmar requires overseas workers to remit at least 25% of wages through approved channels. The rule dates to September 2023; conversion rates vary by channel. | R9 (2024); R10 (2024); R4 (2026) |
-| 5. Thai pushback, 6 November | Verified | On 6 November 2026, Thailand’s labour minister opposed Myanmar’s 25% remittance requirement while retaining CI centres. | R12 (6 November 2026) |
-| 6. Same Cambodian/Lao barrier | Partly true: reword | Cambodian and Lao workers also face financial-access barriers, but their remittance channels differ. | R7 (2024); R8 (undated) |
-| 7. CI remittance and tax proof | Partly true: reword | October 2026 reporting says CI applicants must show 6,000 baht in official remittances and payment of a year’s 2% income tax. | R11 (16 October 2026) |
-| 8. 2.5% hundi fee | Partly true: reword | ISP’s September 2026 brief cites hundi fees around 2.5%, excluding exchange-rate effects. | R4 (September 2026) |
-| 9. US$5.6bn in 2025 | Partly true: reword | Regime finance-ministry data reported by Bloomberg put Myanmar’s worker remittances at US$5.6 billion in 2025. | R16 (15 May 2026) |
+Every figure below is **kyat per Thai baht (MMK/THB)** unless the input units are stated. The [four-kind exchange-rates brief](exchange-rates.md) owns the current observations and their source details. Dates, exchange direction, fees and access conditions determine whether a published rate is suitable for comparison with a confirmed transfer.
 
-## Devil's advocate check
+| Rate claim | Verdict and evidence | Exact slide wording |
+|---|---|---|
+| Around 125 on 17 November against around 147 at the border | **Both observations supported, with different dates and evidence.** CBM’s **17 November 2026** direct THB platform PDF gives **125.30**. Its **5 November** issue also gives **125.30**. The Irrawaddy story dated **5 November** reported about **680 THB for 100,000 MMK** at the border that week, implying **147.06 MMK/THB** by inversion. The article was verified through a readable republication. The observation day, dealing side and individual remittance payout are unknown. [R1] [R2] [R3] | “CBM’s online trading table listed 125.30 kyat per baht on 17 November 2026. A border-market report published on 5 November implied about 147 that week.” |
+| 17 November CB Bank worker rate 132 and online buy/sell 124.92/125.68 | **Historic bank snapshot unverified in this run.** The copied brief gives those readings for 17 November. CB Bank’s live page had rolled forward to 27 November. The buy/sell figures were verified on that later board. The dated 17 November CBM print independently verifies the marked platform figure above. [R2] [R5] | Omit the 17 November CB Bank figures. |
+| Latest direction-specific border observation | **Verified as a reported Mae Sot exchange quote.** DVB reported on **26 November 2026** that **640 THB** bought about **100,000 MMK** in baht-to-kyat exchange, or about **156.25 MMK/THB**. The headline’s **600 THB for 100,000 MMK** refers to selling kyat for baht. The quote is approximate. Exact time, provider, fees and net remittance payout are unknown. [R13] | “On 26 November 2026, DVB reported that 640 baht bought about 100,000 kyat in the Mae Sot border market, about 156.25 kyat per baht.” |
+| 27–28 November official and worker-rate updates | **Verified as published rates.** CBM’s 27 November posted market trading figure was **125.30**. State media dated 28 November reported a **125.30–125.70** trading range for 27 November. CB Bank’s 27 November quote was **124.92 buy / 125.68 sell** for online trading and **136** for worker remittance. Myanma Tourism Bank’s 28 November worker quote was **136**. Its separate 27 November FX board showed **125.30 buy / 125.67 sell**. [R4] [R5] [R6] [R7] | “On 27 November 2026, CBM listed 125.30 kyat per baht for online trading. Myanma Tourism Bank posted 136 for worker remittances on 28 November.” |
+| CBM reference and indicative account cross-rate | **Verified and distinct.** The 27 November CBM web table reports **61.89** in the reference-based THB column and **107.87** as the market-based indicative cross-rate for account transactions. Its dated reference API confirmed **61.89**. The direct THB platform PDF for that date gives **125.30**. These different rate series cannot stand in for an individual worker’s payout. [R4] [R8] | “CBM published a reference-based THB figure of 61.89 and a direct online trading figure of 125.30 on 27 November 2026.” |
+| Other November informal rates as benchmarks | **Background only.** SHAN’s 10 November report gives about **149.25** and **136.99** across markets without precise THB observation dates. Mon News on 27 November reports about **160** by mid-November without a border venue or exchange direction. Nagani on 26 November reports a **23 November** dealer quote of **152 buy / 156 sell** without a confirmed location. DVB supplies the latest dated Mae Sot baht-to-kyat observation. [R9] [R10] [R11] [R13] | Omit these background figures. Use the dated DVB observation above. |
+| August bank and TrueMoney figures | **Verified as reported product evidence.** ISP observes 786 THB per 100,000 MMK, or **127.2**, for a TrueMoney/KBZ-linked product on **30 August 2026**. Its **about 120** worker rate is derived from bank USD data and a cross-rate. Both are distinct from evidence of a compulsory-channel payout. [F1] | Omit for the main pitch. |
 
-**Strongest challenge:** The findings do not establish that a passbook will recover money. Mixed channel use and Cambodia’s formal payment operators challenge a universal bank-exclusion explanation. This is an inference, not a measured product outcome. [R5] [R7]
+## London hackathon and product fit
 
-**What would change the assessment:** Obtain a recent representative Myanmar-only bank-ownership survey and consented, anonymised evidence linking account status, actual transfer costs, existing records and demand for a passbook. This is a proposed validation test, not a finding. Until then, retain the narrower documented-access claim and sample-qualified channel figures. [R5] [R7] [R8]
+| Pitch claim | Verdict and evidence | Exact wording for deck or team brief |
+|---|---|---|
+| Event identity, date and location | **Verified.** TSIN’s event site and the organisers’ Codex Community Hackathon registration agree on **Saturday 28 November 2026**, **Imperial College London**, for a Thailand-focused build. TSIN lists Skempton 164, South Kensington, and a 27 November online kickoff. The registration describes an independently organised Codex Community event. [E1] [E2] | “Codex Community Hackathon — London, Saturday 28 November 2026, Imperial College London.” |
+| Deck and repository due 17:30 GMT | **Verified as the published cutoff.** The TSIN judging section, FAQ and submission section say 17:30. The schedule lists code freeze as a **17:30–17:45** block. The Luma London/GMT agenda explicitly gives 17:30 for freeze and submission. The local time converts to UTC+00:00 on the date. The organiser page’s inline JavaScript replaces the static `href="#submit"` on `data-submit` links with the [Google Form][E4] configured in `LINKS.submit`. The URL resolves. Actual submission, form acceptance and any event-day extension remain unverified. [E1] [E2] | “Submit the pitch deck and repository by 17:30 GMT on Saturday 28 November 2026.” |
+| Codex use is 20% of the score | **Correct weight, broader criterion.** TSIN gives **20% for effective AI use**, including Codex or other tools, with coding, iteration, debugging and testing among relevant work. The Luma brief asks for Codex’s contribution. TSIN gives equal weight to impact, innovation, technical implementation and pitch/communication, with eligibility assessed separately. [E1] [E2] | “Effective use of AI is 20% of the published judging score. Show how Codex contributed to the build.” |
+| Every team member must be currently enrolled | **Student audience verified. Stronger condition unverified.** TSIN lists university students of any subject and country, teams of one to five and any nationality. It recommends a Thai teammate. Luma says registration is subject to approval, recommends Thai members, and asks each member to register individually to qualify for credits. The public versions inspected do not spell out current enrollment evidence, exceptions or an explicit per-member test. [E1] [E2] | “TSIN lists university students from any subject or country, with teams of one to five.” |
+| Deck judged first, followed by a selected pitch | **Verified as the planned format.** TSIN says judges first read the decks and choose the top five per track. Finalists have **three minutes to pitch and two for questions**. TSIN’s detailed schedule puts pitches in **18:15–19:30** and awards at 20:00. Luma gives pitches at **18:30** and a **10:00–19:30 GMT** main event. Friday’s kickoff is **15:00–16:30** on TSIN and **15:00–17:00 GMT** on Luma. The public pages do not resolve which timings ran on the day. [E1] [E2] | “Judges shortlist the top five teams per track after deck review. Finalists get three minutes to pitch and two for questions.” |
+| Build and deck requirements | **Verified as published.** TSIN requires work during the event and disclosure when building on an existing startup idea. The deck and repository together cover problem, users, solution, working prototype, AI use, impact and scalability. The public brief does not establish this repo’s eligibility, a slide count, a file type or a repository visibility rule. [E1] [E2] | “Build during the event. In the deck and repository, show the problem, target users, solution, working prototype, AI use, impact and scalability.” |
+| Financial Inclusion track explicitly includes or has accepted RemitLens | **Plausible fit, acceptance unverified.** The organiser asks for AI that improves financial access and decision-making for underserved communities and small businesses in Thailand. Recording and comparing transfers is a project fit inference. The track text does not specifically name remittances or approve the idea. [E1] [E2] [Project context](../project-context.md) | “Financial Inclusion track. RemitLens proposes a passbook to help Myanmar workers in Thailand understand and compare their own transfers.” |
+| Sayin, SaverAsia and unique product gap | **Competitor features verified as advertised. Novelty unverified.** Sayin advertises a free, bilingual offline manual ledger. Its Thai App Store listing also advertises receipt-photo attachments. The [competitor screen](competitors.md) found no verified example of recording the exact THB-sent and MMK-received pair. SaverAsia provides a Thailand-to-Myanmar comparison interface and a budgeting calculator. The screen did not demonstrate an active, dated corridor quote. RemitLens’s proposed workflow suggests fields from a broker receipt for worker confirmation before comparison. Its novelty and benefit remain unverified. [C1] [C2] [C3] [C4] [C5] [Project context](../project-context.md) | “Sayin advertises a manual ledger with receipt-photo attachments. SaverAsia provides a transfer comparison interface. RemitLens proposes using AI to read broker receipts and comparing the details workers confirm.” |
+
+## Devil’s advocate check
+
+Mixed formal and informal use weakens the idea that workers all rely on brokers because of bank exclusion. A formal provider may offer in-person service, a remittance product may give a different rate from the platform rate, and existing tools address pieces of the proposed workflow. A border quote can diverge from a transfer’s price even without any extra broker charge. These findings support a recordkeeping prototype. They cannot establish customer demand, avoidable fees or savings. Evidence that could change the assessment includes a representative corridor study and a privacy-preserving test of whether users can obtain usable records and correctly distinguish promised from received amounts. [I1] [I7] [I9] [R5] [R13] [C4] [C5]
 
 ## Could not verify
 
-- **A current national Myanmar-only ownership percentage.** I searched IOM reports and bank rules. Figure 16’s extracted labels were incomplete; screenshots failed. Unlabeled country rows were excluded. [R7]
-- **A fresh 2026 regional corridor ranking.** IOM’s response plan and ISP support the attributed description; I did not reconstruct the ranking behind the older IOM citation. [R3] [R4]
-- **93% as a money-share.** Checked the original survey; its denominator is people. [R5]
-- **The original Bank of Thailand study and observation date behind 2.5%.** I traced Thai PBS to ISP and checked ISP’s table. The benchmark is retained only with attribution, not as a current measured average. [R4] [R6]
-- **Universal reference-rate application.** AMRO, ISP and CI reporting disagree in scope. No receipt or binding CI-rate notice resolved applicability. [R9] [R4] [R11]
-- **The original October labour-attaché CI notice and every affected cohort’s conditions.** Burmese Irrawaddy reporting and MITV support the attributed description; they do not establish universal enforcement or exemptions. [R11] [R15]
-- **Full text of the Irrawaddy 6 November English article.** The direct article returned 403. Its title/date were confirmed through the publisher feed. Khaosod independently supports the government pushback claim. [R14] [R12]
-- **Audited US$5.6bn total or reconciliation with US$2.1bn.** The Star identifies non-public regime finance-ministry data; the World Bank reports a different fiscal period. No common-definition dataset was obtained. [R16] [R17]
+- A current national Myanmar-only bank-account percentage or a new independently constructed Southeast Asia corridor ranking. The IOM data available here use different samples or years. The October 2026 DOE work-permit count was found in attributed reporting. I could not retrieve the October administrative table from the DOE statistics listings. [I2] [I4] [I5] [I6] [I7]
+- The Bank of Thailand’s 2013 paper body, data period or fee sample. The journal cites a legacy BOT URL. The link and title searches did not supply a working copy. [F1] [F2]
+- The original 2023 contract, exact October CI amounts and lookback for each cohort, the November parent-pledge instrument, a public ILO decision on the reported complaint, and a signed repeal, suspension or replacement. The 27 November report is a two-centre spot check. The inaccessible 16 October Burmese Irrawaddy report was a lookup lead for THB 1,800 tax and a 60 MMK/THB anecdote. A 6 November Irrawaddy headline via NewXC was a lookup lead for the unverified count of over two million CI boycotters. [P1] [P2] [P4] [P6] [P7] [P8] [P11] [P13]
+- An original 17 November CB Bank snapshot or completed compulsory remittance confirming any conversion. The bank board rolled forward and an archive lookup did not provide the dated snapshot. The inaccessible 5 November Irrawaddy original was a lookup lead for the readable republication. The inaccessible 26 November IntelliNews and Irrawaddy articles were lookup leads for other late-November reports. DVB’s original supplied the dated, direction-specific border quote. No same-day like-for-like compulsory payout and informal transfer pair was verified. [R2] [R3] [R5] [R13]
+- An independently audited calendar-2025 remittance total or a geographic breakdown reconciling it with the older fiscal-year figure. The June 2026 monitor’s citation leads back to Bloomberg. [M1] [M2] [M3]
+- Strict per-member enrollment conditions, exact event-day pitch times, and organiser approval of this concept. The TSIN-domain link on Luma leads to the detailed event site. Its inline script points to a public Google Form. The check covered the configured destination and redirect only. Actual submission, acceptance and cutoff behaviour remain untested. [E1] [E2] [E3] [E4]
+
+## Source register
+
+Publication and observation dates are separate where known. All retrievals were on **28 November 2026**. “Undated” means the accessed page disclosed no publication date. The date on a rate board applies to the displayed observation.
+
+| ID | Source and publication date | Tier and grade |
+|---|---|---|
+| I1 | [IOM fieldwork report][I1], cites and copyrights 2024 in the accessible January 2025 file, pp. 2–3 and 7. Fieldwork April–May 2024. The initial fact-check used the 2 January file and IOM’s annual report [I10]. During the product-brief cross-check, Codex confirmed the 93% informal and 60% hundi or broker findings in the [15 January 2025 revised IOM publication](https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/2025-01/iom-thailand-cross-border-remittances_15.01.2025.pdf), p. 7. Both figures were also confirmed in a separate Codex full-text check. | International organisation, **B** for descriptive sample findings. LIFT supported the research. |
+| I2 | [IOM DTM South and South-East Asia factsheet][I2], 2026 edition covering May–August, exact publication day unavailable, p. 2. Stock estimate November 2025. | International organisation, **B** for the estimate. Underlying IOM administrative/estimation inputs were not audited here. |
+| I3 | [IOM rapid assessment][I3], July 2025, p. 1, via UN Thailand. Stock figures December 2023. | International organisation, **B** for historical figures. |
+| I4 | [Thai PBS World][I4], 9 November 2026. Permit stock September 2026. | Public broadcaster, **B** for attributed Thai administrative figures. |
+| I5 | [ExWorker][I5], update dated 12 November 2026. October stock, system pull 1 November. | Commercial secondary reporting, **C** pending the original DOE table. |
+| I6 | [IOM Thailand Annual Report 2023][I6], 2023 reporting year, UN-hosted file dated May 2024 by path, exact day unstated. | International organisation, **B** for IOM’s historical description. |
+| I7 | [IOM, Fostering Financial Empowerment][I7], February 2024, methodology and banking/remittance sections. Fieldwork January–February 2023. | International organisation, **B** for nonrepresentative survey results. |
+| I8 | [KBank, savings accounts][I8], undated. | Primary commercial bank, **A** for listed conditions. |
+| I9 | [Western Union, Thailand to Myanmar][I9], undated. | Primary commercial provider, **A** for advertised send methods and requirements, **C** for actual individual access. |
+| I10 | [IOM Thailand Annual Report 2025][I10], UN-hosted file dated May 2026 by path, exact day unstated. | International organisation, **A** for IOM’s own account of the survey scope and timing. |
+| F1 | [Institute for Strategic Policy / Nelson Mandela Center brief][F1], September 2026, listed [20 September on ISP’s index](https://www.ispadvisory.com/our-work/), pp. 3 and 5–6. | Think tank, **B** for reported comparisons, **C** for underlying fee and mandatory conversion application. |
+| F2 | [Sending Money Back Home, journal publisher][F2], 22 December 2022. [DOI record](https://doi.org/10.20495/seas.11.3_451). References a 2013 BOT paper. | Peer-reviewed qualitative research, **B** for tracing the historical citation, **C** for current fee levels. |
+| P1 | [Myanmar Digital News][P1], 18 September 2023, official account of a 16 September meeting and 1 September contract start. | State media, **B** for the reported agency rule. |
+| P2 | [Ministry of Labour Notification 108/2024][P2], 28 August 2024, posted 6 September 2024 by Myanmar MOI. | Official primary text, **A** for the written rule. |
+| P3 | [AMRO analytical note][P3], 23 July 2024, section III. | International organisation, **B** for historical interpretation. |
+| P4 | [Myanmar International TV][P4], 31 October 2026, on the 30 October coordination meeting. | State media, **B** for the stated CI evidence requirements. |
+| P5 | [Khaosod English][P5], 6 November 2026. | Established news, **B** for the minister’s reported remarks. |
+| P6 | [Thai Ministry of Labour inspection][P6], 27 November 2026. | Primary government account, **A** for the reported scope and findings of the spot check. |
+| P7 | [Hivos / EU SEE alert][P7], 19 November 2026. | Civil-society monitoring, **C** for exact reported CI amounts. |
+| P8 | [Transborder News][P8], 5 November 2026. | Specialist news, **B** for what the group’s letter requested, **C** for actual CI amounts. |
+| P9 | [Thai MFA][P9] and [Myanmar MFA][P9b], accounts dated 12 November 2026. [Khaosod follow-up][P9c], 13 November. | Official accounts **A** for the meetings. Established news **B** for reported remittance discussion and proposed consultation. |
+| P10 | [MGR Online][P10] and [Siam Rath][P10b], 18 November 2026. | Established Thai news, **B** for the shared ministerial statement, **C** for the letter itself. |
+| P11 | [Myanmar Now][P11], 19 November 2026. | Independent Myanmar news, **B** for public reporting of a complaint, full article restricted. |
+| P12b | [Law-firm translation of a 2024 MoU instruction][P12b], August 2024. | Commercial documentary reproduction, **B** for the earlier cohort. |
+| P13 | [MM Jobnet][P13], 24 November 2026, relaying a 20 November report about an 18 November change. | Commercial secondary source, **C** for the alleged parent-pledge requirement. |
+| P14 | [Opposition labour ministry statement][P14], 8 September 2023, cites a 30 August instruction. | Primary opposition statement, **B** for what it reports, **C** for the unretrieved letter itself. |
+| P15 | [Myanmar Digital News reboarding report][P15], 31 October 2026, reports a 30 October notice effective 1 November. | State media, **B** for the reported procedure for workers returning from leave. |
+| R1 | [CBM direct THB trading table][R1], 5 November 2026. | Primary central bank, **A** for the series shown. |
+| R2 | [CBM direct THB trading table][R2], 17 November 2026. | Primary central bank, **A** for the series shown. |
+| R3 | [Republication of The Irrawaddy’s border-market report][R3], 5 November 2026, reporting that week’s market. | Exile news via advocacy mirror, **B** for the attributed quote, **C** for transaction comparability. |
+| R4 | [CBM direct THB trading table][R4], 27 November 2026. | Primary central bank, **A** for the series shown. |
+| R5 | [CB Bank][R5], live page, rate boards marked 27 November 2026. | Primary commercial bank, **A** for product quotes. |
+| R6 | [Myanma Tourism Bank][R6], live page, FX board dated 27 November and worker quote dated 28 November 2026. | Primary commercial bank, **A** for product quotes. |
+| R7 | [Global New Light of Myanmar][R7], 28 November 2026, table reporting 27 November trades. | State media, **B** for the reported trading range. |
+| R8 | [CBM reference and indicative cross-rate table][R8], as of 27 November 2026, and [dated reference API][R8a]. | Primary central bank, **A** for the listed series. |
+| R9 | [SHAN][R9], 10 November 2026, THB quote day unstated. | Ethnic Myanmar news, **C** for market context. |
+| R10 | [Nagani daily brief][R10], 26 November 2026, private quote dated 23 November. | Commercial secondary reporting, **C** for the attributed dealer quote. |
+| R11 | [Independent Mon News Agency][R11], 27 November 2026, mid-November and end-October observations. | Ethnic Myanmar news, **C** for approximate open-market context. Direct HTTP retrieved the original article. |
+| R13 | [DVB Mae Sot border exchange report][R13], published and observed 26 November 2026. | Established news, **B** for the original direction-specific quote, **C** for comparability with an individual remittance payout. |
+| M1 | [Bloomberg][M1], 14 May 2026, and [The Star syndication](https://www.thestar.com.my/aseanplus/aseanplus-news/2026/05/15/myanmar-juntas-forced-remittance-rules-pull-in-us56bil), 15 May. | Established news, **B** for what was reported, **C** for underlying non-public national totals. |
+| M2 | [World Bank monitor][M2], December 2025, p. 29. FY2024/25. | International organisation, **B** for its fiscal-year estimate. |
+| M3 | [World Bank monitor][M3], June 2026, pp. 29–30 and n. 20, opened on a full PDF mirror. See the [World Bank report index](https://www.worldbank.org/en/country/myanmar/publication/myanmar-economic-monitor-reports). Calendar 2025 number credits Bloomberg. | International organisation, **B** for context, **C** as corroboration of the same number. |
+| E1 | [TSIN detailed event site][E1], undated, event 28 November 2026. | Primary organiser, **A** for published rules and rubric, **B** for timings where listings diverge. |
+| E2 | [Host registration listing][E2], undated, event 28 November 2026. | Primary organiser, **A** for identity/date/cutoff and its registration terms, **B** for other schedule timings. |
+| E3 | [TSIN domain link][E3], undated. Its [public route bundle](https://tsin-global.com/assets/CodexHackathon-CLh8I0Y1.js) points to the detailed event site. | Primary organiser, **A** for linking the event site to TSIN. |
+| E4 | [Google Form destination][E4], configured by the [TSIN event site][E1] and checked 28 November 2026. | Primary organiser link, **A** for the configured destination and redirect. Submission and acceptance remain untested. |
+| C1 | [Sayin][C1], undated. | Primary commercial product description, **A** for advertised features. |
+| C2 | [ILO, SaverAsia and financial literacy education][C2], 23 November 2020. | International organisation, **B** for published purpose and listed corridors. |
+| C3 | [SaverAsia budgeting calculator][C3], undated. | Primary service page, **A** for the published tool. |
+| C4 | [Sayin Thai App Store listing][C4], version dated 31 October 2026. | Official storefront with first-party copy, **A** for advertised receipt-photo attachments. |
+| C5 | [SaverAsia corridor comparison][C5], publisher metadata dated 13 April 2021 and modified 6 June 2023. | Primary service page, **A** for the public interface and corridor scope. |
+
+[I1]: https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/2025-01/iom-thailand-cross-border-remittances_02.01.2025.pdf
+[I2]: https://dtm.iom.int/sites/g/files/tmzbdl1461/files/reports/RBA%20Factsheet_South%20and%20South-East%20Asia_May_August_2026.pdf?iframe=true
+[I3]: https://thailand.un.org/sites/default/files/2026-02/rapid-assessment_lmi_29-july-2025.pdf
+[I4]: https://www.thaipbsworld.com/around-thailand/572429
+[I5]: https://www.exworker.co.th/en/blog/migrant-worker-statistics-thailand-2569-en
+[I6]: https://thailand.un.org/sites/default/files/2024-05/IOM%20Annual%20Report%202023_0.pdf
+[I7]: https://thailand.iom.int/sites/g/files/tmzbdl1371/files/documents/2024-06/pub2023-145-r-fostering-financial-empowerment-thailand-en.pdf
+[I8]: https://www.kasikornbank.com/en/personal/Account/Pages/savings.aspx
+[I9]: https://www.westernunion.com/th/en/send-money-to-myanmar.html
+[I10]: https://thailand.un.org/sites/default/files/2026-05/IOM%20Annual%20Report%202025-Final.pdf
+[F1]: https://www.ispadvisory.com/wp-content/uploads/2026/09/Myanmar-Formalizing-Worker-Remittances-from-Thailand-1-final.pdf
+[F2]: https://englishkyoto-seas.org/2022/12/vol-11-no-3-akkanut-wantanasombut/
+[P1]: https://mdn.gov.mm/en/467-employment-agencies-licensed-legally-send-workers-abroad
+[P2]: https://www.moi.gov.mm/moi:eng/news/15325
+[P3]: https://amro-asia.org/wp-content/uploads/2024/07/AMRO-Analytical-Note_Remittances-in-Myanmar-Recent-Developments-and-Outlook.pdf
+[P4]: https://www.myanmaritv.com/news/coordination-meeting-proper-remittance-myanmar-migrants-earnings
+[P5]: https://www.khaosodenglish.com/news/2026/11/06/thailand-opposes-myanmars-25-remittance-rule-but-insists-ci-centres-must-stay/amp/
+[P6]: https://www.mol.go.th/news/ก-แรงงาน-ลงพื้นที่สุ่มตรวจศูนย์-ci-สมุทรสาคร-สมุทรปราการ-เร่งตรวจสอบข้อร้องเรียนการเรียกเก็บเงินจากแรงงาน
+[P7]: https://eusee.hivos.org/alert/junta-expands-financial-extortion-of-migrant-workers-via-monopolized-certificate-of-identity-centers-in-thailand-sparking-mass-boycott/
+[P8]: https://transbordernews.in.th/home/?p=48248
+[P9]: https://www.mfa.go.th/en/content/dpm-fm-official-visit-to-myanmar-nov-2026-en
+[P9b]: https://www.mofa.gov.mm/en/foreign-ministers-of-myanmar-and-thailand-held-bilateral-meeting/
+[P9c]: https://www.khaosodenglish.com/featured/2026/11/13/min-aung-hlaing-pledges-measures-to-prevent-border-incidents-affecting-thailand/amp/
+[P10]: https://mgronline.com/politics/detail/9690000110308
+[P10b]: https://siamrath.co.th/politics/336377
+[P11]: https://myanmar-now.org/en/news/myanmar-labour-union-files-ilo-complaint-over-juntas-tax-and-remittance-demands/?tztc=1
+[P12b]: https://www.lincolnmyanmar.com/wp-content/uploads/2024/08/Lincoln-Newsletter-164.pdf
+[P13]: https://www.mmjobnet.com/guides/myanmar-job-news-remittance-rate-skills-certificates-nov-2026
+[P14]: https://mol.nugmyanmar.org/announcements/2023-09-08-statement-7-2023/
+[P15]: https://mdn.gov.mm/en/workers-leave-must-apply-person-reboarding-permits
+[R1]: https://www.cbm.gov.mm/sites/default/files/FX%20Market%20Online%20Trading%20Platform%20Data%20%285-11-2026%29_0.pdf
+[R2]: https://www.cbm.gov.mm/sites/default/files/FX%20Market%20Online%20Trading%20Platform%20Data%20%2817-11-2026%29.pdf
+[R3]: https://www.crphsupportgroup.no/post/kyat-slump-disrupts-thai-border-trade-as-import-costs-rise
+[R4]: https://www.cbm.gov.mm/sites/default/files/FX%20Market%20Online%20Trading%20Platform%20Data%20%2827-11-2026%29.pdf
+[R5]: https://www.cbbank.com.mm/en/online-trading-platform
+[R6]: https://mtb.com.mm/
+[R7]: https://www.moi.gov.mm/nlm/file-download/download/public/5650
+[R8]: https://forex.cbm.gov.mm/index.php/fxrate
+[R8a]: https://forex.cbm.gov.mm/api/history/27-11-2026
+[R9]: https://english.shannews.org/archives/30438
+[R10]: https://nagani.co.jp/en-newsletter-daily-2026-11-26.html
+[R11]: https://monnews.org/2026/11/27/record-high-prices-deepen-hardship-amid-budget-deficit-and-money-printing-plans/
+[R13]: https://burmese.dvb.no/post/519111
+[M1]: https://www.bloomberg.com/news/articles/2026-05-14/myanmar-junta-s-forced-remittance-rules-pull-in-5-6-billion
+[M2]: https://documents1.worldbank.org/curated/en/099120625204042781/pdf/P507203-7c4662b6-c1d8-4c3c-9b0c-d4835f2763cb.pdf
+[M3]: https://progressivevoicemyanmar.org/wp-content/uploads/2026/06/P507203-a497789a-01dd-4d79-bb47-faaf34d61123.pdf
+[E1]: https://tsin-openai-hackathon.vercel.app/
+[E2]: https://luma.com/pq9gt2z0
+[E3]: https://tsin-global.com/codex-hackathon
+[E4]: https://forms.gle/CBbB6HyWJHsfYdsU9
+[C1]: https://sayin.baganbyte.com/
+[C2]: https://www.ilo.org/resource/saverasia-and-financial-literacy-education
+[C3]: https://saverasia.com/calculators/budget-calculator/
+[C4]: https://apps.apple.com/th/app/sayin/id6820099548
+[C5]: https://saverasia.com/send-money-to-myanmar/
+
+## Handoff
+
+- **Submission link** — TSIN configures the [Google Form][E4] as the destination for Submit. The public link resolved without signing in. Actual submission, acceptance and cutoff behaviour remain untested. [TSIN event site][E1]
+- **Checks** — Matched all 14 claim markers plus adjacent event rules and prior pitch claims. Read original documents and live publisher text, checked conflicting values and denominators, recalculated rate inversions, and verified the London cutoff in the Europe/London time zone. This was a documentation-only fact-check.
+- **Key publishable numbers, pending independent review** — April–May 2024: **93% informal, 60% hundi/brokers**, among **1,108** remitters of **1,533** surveyed. [IOM original][I1] November 2025: **4.6 million** Myanmar nationals in Thailand, **64%** registered. [IOM DTM original][I2] **At least 25%** of wages under the **28 August 2024** notice, with agency-rule history from **1 September 2023**. [Myanmar notice][P2] [Official historical report][P1] Historical context: **125.30** platform on **17 November** and **about 147** at the border in the week reported on **5 November**. [CBM 17 November][R2] [Border report republication][R3] The current four observations are **about 156.25 MMK/THB** for baht-to-kyat exchange in Mae Sot on **26 November** (about **100,000 MMK for 640 THB**), **136** for MTB worker remittances on **28 November**, and **125.30** online trading and **61.89** reference on **27 November**. [DVB original][R13] [MTB worker board][R6] [CBM trading PDF][R4] [CBM reference history][R8a] **17:30 GMT on 28 November 2026** and **20% AI use**. [TSIN event rules][E1] [Host registration][E2]
+- **Unresolved figures** — Whether **132** was on the 17 November CB Bank board, a universal compulsory payout, exact CI principal and tax by cohort, original fee sample behind **below 2.5%**, current Myanmar-only bank ownership, reconciled national remittance flows, the precise on-day event timings and enrollment test, Sayin’s exact THB-to-MMK recording workflow, and a dated SaverAsia corridor quote.
+- **Exact limitations** — Nonrepresentative surveys. Dated reports and product quotes rather than completed comparable payouts. No live transfer or account test, worker interview, receipt, product demand validation or independent review of this brief. Any demo entries and community figures are synthetic SAMPLE assumptions. The [four-kind exchange-rates brief](exchange-rates.md) records the series, direction where known, and observation dates. [Project context](../project-context.md)
