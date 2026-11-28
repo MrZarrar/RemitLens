@@ -3,7 +3,7 @@
   "prototypeNote": "Prototype. Sample data only.",
   "sampleBadge": "Sample data",
   "langToggle": "မြန်မာ",
-  "navCapture": "Photo",
+  "navCapture": "Add payment",
   "navPassbook": "Passbook",
   "navCommunity": "Community",
   "captureTitle": "Add a payment",
@@ -107,5 +107,9 @@
   "downloadCsv": "Download CSV",
   "exportNote": "Worker-entered records, not official proof. SAMPLE data only. Export omits broker nicknames and account IDs.",
   "exportConsent": "I understand this file contains amounts and dates. I choose to download these selected records.",
-  "exportFailed": "Could not create the export. No records were changed."
+  "exportFailed": "Could not create the export. No records were changed.",
+  "hideAmounts": "Hide amounts",
+  "showAmounts": "Show amounts",
+  "amountsHidden": "Amounts hidden. Use Show amounts to view or edit your records.",
+  "screenPrivacyNote": "Screen privacy only"
 }

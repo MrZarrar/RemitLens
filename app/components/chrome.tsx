@@ -3,11 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useTransition } from "react";
+import { AmountPrivacyContext } from "./amount-privacy";
+import { useState, useTransition } from "react";
 import type { Dictionary, Language } from "@/lib/i18n/server";
 import { Icon } from "./line-icon";
 
-export function Chrome({ dictionary: d, lang, children }: { dictionary: Dictionary; lang: Language; children: React.ReactNode }) {
+export function Chrome({ dictionary: d, lang, children, initialHidden = false }: { dictionary: Dictionary; lang: Language; children: React.ReactNode; initialHidden?: boolean }) {
+  const [hidden,setHidden] = useState(initialHidden);
   const pathname = usePathname();
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -16,7 +18,7 @@ export function Chrome({ dictionary: d, lang, children }: { dictionary: Dictiona
     { href: "/passbook", label: d.navPassbook, icon: "book" as const },
     { href: "/community", label: d.navCommunity, icon: "people" as const },
   ];
-  return <>
+  return <AmountPrivacyContext.Provider value={hidden}>
     <header className="site-header"><div className="header-inner">
       <Link className="wordmark" href="/"><Image src="/brand/remitlens-mark.svg" alt="" width={30} height={30} unoptimized priority />RemitLens</Link>
       <button className="language-toggle" lang={lang === "en" ? "my" : "en"} disabled={pending} onClick={() => {
@@ -24,14 +26,15 @@ export function Chrome({ dictionary: d, lang, children }: { dictionary: Dictiona
         startTransition(() => router.refresh());
       }}>{d.langToggle}</button>
     </div></header>
+    <div className="privacy-toolbar"><p>{d.screenPrivacyNote}</p><button className="button quiet compact-action" type="button" aria-pressed={hidden} onClick={() => { const next=!hidden; document.cookie=`hideAmounts=${next ? "1" : "0"}; Path=/; SameSite=Lax`; setHidden(next); }}>{hidden ? d.showAmounts : d.hideAmounts}</button></div>
     <main className="page-shell">{children}</main>
     <nav className="bottom-nav"><div className="tabs">
       {tabs.map((tab) => {
-        const active = pathname === tab.href || (tab.href === "/capture" && pathname === "/confirm");
+        const active = pathname === tab.href || (tab.href === "/capture" && (pathname === "/confirm" || pathname === "/calculator"));
         return <Link key={tab.href} href={tab.href} className={`tab ${active ? "active" : ""}`} aria-current={active ? "page" : undefined}>
           <Icon name={tab.icon} /><span>{tab.label}</span>
         </Link>;
       })}
     </div></nav>
-  </>;
+  </AmountPrivacyContext.Provider>;
 }

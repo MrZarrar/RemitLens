@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PrivateAmounts } from "../components/amount-privacy";
 import { ExportEntries } from "./export-entries";
 import { EntryDetails } from "./entry-details";
 import { entryStatus } from "@/lib/ledger/entry";
@@ -37,6 +38,7 @@ export function PassbookView({ d, lang, sample }: { d: Dictionary; lang: Languag
 
   return <>
     {heading}
+    <PrivateAmounts d={d}>
     {ledger.entries.length === 0 && <div className="empty-passbook"><p>{d.emptyPassbook}</p><Link className="button primary" href="/capture">{d.captureTitle}</Link><button className="button quiet" type="button" onClick={() => setShowSample(!showSample)}>{showSample ? d.hideSamples : d.viewSamples}</button></div>}
     {entries.length > 0 && <section className="cover" aria-label={d.passbookTitle}>
       <p className="cover-label">{d.totalBahtSent}</p>
@@ -93,5 +95,6 @@ export function PassbookView({ d, lang, sample }: { d: Dictionary; lang: Languag
     {selected && <EntryDetails entry={selected} from={ledger.from} d={d} lang={lang} onClose={() => setSelected(null)}
       onUpdate={entry => { setLedger({...ledger,entries:ledger.entries.map(e => e.id === entry.id ? entry : e)}); setSelected(null); }}
       onDelete={id => { setLedger({...ledger,entries:ledger.entries.filter(e => e.id !== id)}); setSelected(null); }} />}
+    </PrivateAmounts>
   </>;
 }

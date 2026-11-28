@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PrivateAmounts } from "../components/amount-privacy";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Dictionary, Language } from "@/lib/i18n/server";
@@ -125,6 +126,7 @@ export function ConfirmForm({ d, lang, manual = false }: { d: Dictionary; lang: 
     {mode === "sample" && <p className="sample-note">{d.confirmSampleNote}</p>}
     {saveProblem && <p role="alert" className="capture-problem">{saveProblem}</p>}
     {saved && <Link className="button primary" href="/passbook">{d.navPassbook}</Link>}
+    <PrivateAmounts d={d}>
     <form onSubmit={save} className="ledger-form">
       <fieldset disabled={saving || saved}>
       <div className="fields">
@@ -206,5 +208,6 @@ export function ConfirmForm({ d, lang, manual = false }: { d: Dictionary; lang: 
       </div>
       <p className="save-note">{isCloudConfigured() ? d.cloudSaveIntent : d.storageSession}</p>
     </form>
+    </PrivateAmounts>
   </>;
 }

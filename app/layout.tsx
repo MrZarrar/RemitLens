@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import type { Metadata } from "next";
 import { Atkinson_Hyperlegible_Next, Noto_Sans_Myanmar } from "next/font/google";
 import "./globals.css";
@@ -25,10 +26,11 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const { lang, dictionary } = await getI18n();
+  const hidden = (await cookies()).get("hideAmounts")?.value === "1";
   return (
     <html lang={lang}>
       <body className={`${latin.variable} ${myanmar.variable} antialiased`}>
-        <Chrome lang={lang} dictionary={dictionary}>{children}</Chrome>
+        <Chrome lang={lang} dictionary={dictionary} initialHidden={hidden}>{children}</Chrome>
       </body>
     </html>
   );

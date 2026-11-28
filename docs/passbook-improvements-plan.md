@@ -15,7 +15,7 @@ Explicit handoff: Mushaf commissioned this task, including necessary changes to 
 5. [x] Protect filled Confirm drafts with leave confirmation, browser-unload guard and visible save/share failures/session-only storage. No persisted drafts or extra personal data.
 6. [x] Add before-send calculator with positive quoted rate, principal and explicit fee. Results are estimates, no saving/reader calls/provider recommendation.
 7. [x] Add selected-entry CSV export with worker-entered/not-official-proof warning, SAMPLE labels, no private nicknames/account IDs, spreadsheet-formula-safe cells and explicit download consent.
-8. [ ] Rename Photo navigation to Add payment, add text receipt statuses and hide-amounts controls on passbook/calculator/Confirm. Hide actual DOM values/labels while hidden, retain no exported-file privacy promise.
+8. [x] Rename Photo navigation to Add payment, add text receipt statuses and hide-amounts controls on passbook/calculator/Confirm. Hide actual DOM values/labels while hidden, retain no exported-file privacy promise.
 9. [ ] Run verify, review, privacy checks and 390x844 English/Burmese browser flows; update board/log with what was real or mocked. Keep existing fonts/green/indigo/amber visual system and reduced-motion behavior.
 
 Validation: tests first per behavior, then npm run verify before each implementation commit. Browser storage tests use synthetic session-only entries; cloud mutation mocks plus RLS database tests cover access isolation. Live hosted mutation, live AI accuracy and native-speaker translation approval are not claimed. Porting map/repo skills from prior unmerged work are absent; their known procedures are applied explicitly.
