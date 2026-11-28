@@ -17,7 +17,7 @@ import { Difference, SampleBadge, Stamp } from "../components/ui";
 
 type NumberKey = "bahtPaid" | "fee" | "kyatPromised" | "kyatReceived";
 type Values = Record<NumberKey | "date" | "broker", string>;
-// sample: no photo (the sample link). photo: the reader proposed values. manual: the photo was refused or unreadable.
+// manual: direct typing or a refused read; photo: proposed values; sample: explicit demo values.
 type Mode = "sample" | "photo" | "manual";
 
 const text = (n: number | null) => (n === null ? "" : formatNumber(n));
@@ -34,7 +34,7 @@ function noticeFor(result: Exclude<ExtractResponse, { status: "ok" }>, d: Dictio
   }
 }
 
-export function ConfirmForm({ d, lang }: { d: Dictionary; lang: Language }) {
+export function ConfirmForm({ d, lang, manual = false }: { d: Dictionary; lang: Language; manual?: boolean }) {
   const router = useRouter();
   const [sharing, setSharing] = useState(false);
   const [brokerKey, setBrokerKey] = useState("");
@@ -44,10 +44,12 @@ export function ConfirmForm({ d, lang }: { d: Dictionary; lang: Language }) {
     if (isCloudConfigured()) loadRates().then(setRates);
   }, []);
   const [saved, setSaved] = useState(false);
-  const [mode, setMode] = useState<Mode>("sample");
+  const [mode, setMode] = useState<Mode>(manual ? "manual" : "sample");
   const [notice, setNotice] = useState<string | null>(null);
-  const [confidence, setConfidence] = useState<Record<ProposalField, Confidence>>(sampleProposal.confidence);
-  const [values, setValues] = useState<Values>({
+  const [confidence, setConfidence] = useState<Record<ProposalField, Confidence>>(manual ? allHigh : sampleProposal.confidence);
+  const [values, setValues] = useState<Values>(() => manual ? {
+    bahtPaid: "", fee: "", kyatPromised: "", kyatReceived: "", date: today(), broker: "",
+  } : {
     bahtPaid: text(sampleProposal.bahtPaid), fee: text(sampleProposal.fee),
     kyatPromised: text(sampleProposal.kyatPromised), kyatReceived: text(sampleProposal.kyatReceived),
     date: String(sampleProposal.date), broker: String(sampleProposal.broker),
@@ -56,7 +58,7 @@ export function ConfirmForm({ d, lang }: { d: Dictionary; lang: Language }) {
   useEffect(() => {
     // The capture screen leaves the reader's answer in sessionStorage, which only exists in the browser.
     const result = takeExtractResult() as ExtractResponse | null;
-    if (!result) return;
+    if (manual || !result) return;
     /* eslint-disable react-hooks/set-state-in-effect */
     if (result.status === "ok") {
       const p = result.proposal;
@@ -70,7 +72,7 @@ export function ConfirmForm({ d, lang }: { d: Dictionary; lang: Language }) {
       setMode("manual");
     }
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, [d]);
+  }, [d, manual]);
 
   const num = (key: NumberKey) => (values[key].trim() === "" ? NaN : Number(values[key].replaceAll(",", "")));
   const baht = num("bahtPaid");

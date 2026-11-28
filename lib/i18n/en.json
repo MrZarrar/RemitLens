@@ -9,6 +9,7 @@
   "captureTitle": "Add a payment",
   "captureTakePhoto": "Take a photo of the receipt",
   "captureChoosePhoto": "Choose from photos",
+  "captureManual": "Type the numbers",
   "captureUseSample": "Use a sample receipt",
   "captureReading": "Reading your photo…",
   "captureTooLarge": "This photo is too large. Try another one, or take a new photo.",

@@ -55,6 +55,8 @@ export function CaptureOptions({ d }: { d: Dictionary }) {
       {problem && <span className="capture-problem"><Icon name="alert" />{problem === "too_large" ? d.captureTooLarge : d.captureWrongType}</span>}
     </p>
     <div className="capture-actions">
+      <Link className="button quiet" href="/confirm?mode=manual" aria-disabled={reading}
+        onClick={event => { if (reading) event.preventDefault(); }}><Icon name="book" /><span>{d.captureManual}</span></Link>
       <label className="button quiet file-button"><Icon name="photo" /><span>{d.captureChoosePhoto}</span>
         <input type="file" accept="image/jpeg,image/png,image/webp" disabled={reading} onChange={read} />
       </label>
