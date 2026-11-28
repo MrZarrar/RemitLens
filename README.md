@@ -66,3 +66,7 @@ T2 creates `docs/data-model.md`, `docs/extraction.md` and `docs/community.md`. M
 Copied starting documents retain their original links, dates and old-build status wording. Some links refer to files that later tasks will create. Use the map above to distinguish historical material from the new specifications. All later prompts use this repository; only prompt 6 may revisit the old build.
 
 The remote is **private `MrZarrar/RemitLens`**. Mushaf will make it public before submission. Do not modify `tol518/RemitLens`.
+
+## Private passbook improvements
+
+`npm run verify` runs lint, tests and a production build (including TypeScript). The approved [implementation plan](docs/passbook-improvements-plan.md) tracks receipt updates, edits/deletion, payment breakdowns, draft protection, calculator, selected-record export and screen privacy. Community implementation is outside this change.
