@@ -1,0 +1,17 @@
+.suggestion {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+.suggestion button {
+  flex-wrap: wrap;
+}
+
+.share label[for="share-rate"] {
+  min-height: 48px;
+}
+
+.share select {
+  width: 100%;
+  min-height: 48px;
+}

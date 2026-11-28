@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Dictionary, Language } from "@/lib/i18n/server";
 import { formatDate, formatNumber } from "@/lib/i18n/format";
 import { differenceKyat, differencePercent, rateGot, type Rate } from "@/lib/ledger/calc";
-import { COMMUNITY_BROKERS, sampleBenchmarks, sampleProposal } from "@/lib/sample-data";
+import type { BrokerDirectory } from "@/lib/broker-directory";
+import { changeBroker, suggestBroker } from "@/lib/broker-suggestion";
+import { sampleBenchmarks, sampleProposal } from "@/lib/sample-data";
 import { loadRates, saveEntry, shareRate } from "@/lib/ledger/store";
 import { isCloudConfigured } from "@/lib/supabase/client";
 import { takeExtractResult } from "@/lib/extraction/handoff";
@@ -14,9 +16,10 @@ import type { Confidence, ExtractResponse, ProposalField } from "@/lib/extractio
 import { Icon } from "../components/line-icon";
 import { BenchmarkNote, benchmarksFor, RateScale } from "../components/rate-scale";
 import { Difference, SampleBadge, Stamp } from "../components/ui";
+import styles from "./confirm.module.css";
 
 type NumberKey = "bahtPaid" | "fee" | "kyatPromised" | "kyatReceived";
-type Values = Record<NumberKey | "date" | "broker", string>;
+type Values = Record<NumberKey | "date", string>;
 // manual: direct typing or a refused read; photo: proposed values; sample: explicit demo values.
 type Mode = "sample" | "photo" | "manual";
 
@@ -34,10 +37,32 @@ function noticeFor(result: Exclude<ExtractResponse, { status: "ok" }>, d: Dictio
   }
 }
 
-export function ConfirmForm({ d, lang, manual = false }: { d: Dictionary; lang: Language; manual?: boolean }) {
+export function ConfirmForm({ d, lang, manual = false, directory: directoryRequest }: {
+  d: Dictionary; lang: Language; manual?: boolean; directory?: Promise<BrokerDirectory>;
+}) {
   const router = useRouter();
+  const [directoryResult, setDirectoryResult] = useState<{
+    request: Promise<BrokerDirectory>; value: BrokerDirectory | null;
+  }>();
+  const directory = directoryResult?.request === directoryRequest ? directoryResult?.value : undefined;
+  useEffect(() => {
+    if (!directoryRequest) return;
+    let active = true;
+    const resolve = (value: BrokerDirectory | null) => {
+      if (active) setDirectoryResult({ request: directoryRequest, value });
+    };
+    // Observe the streamed public catalogue without suspending the private form.
+    void directoryRequest.then(resolve, () => resolve(null));
+    return () => { active = false; };
+  }, [directoryRequest]);
   const [sharing, setSharing] = useState(false);
-  const [brokerKey, setBrokerKey] = useState("");
+  const [broker, dispatchBroker] = useReducer(changeBroker, { nickname: manual ? "" : sampleProposal.broker, selection: null });
+  const brokerInput = useRef<HTMLInputElement>(null);
+  const canShare = isCloudConfigured() && directory?.source === "cloud" && directory.brokers.length > 0;
+  const selected = canShare ? directory.brokers.find(b => b.key === broker.selection?.key) : undefined;
+  const catalogue = directory?.brokers;
+  const suggestion = useMemo(() => catalogue ? suggestBroker(broker.nickname, catalogue) : null, [broker.nickname, catalogue]);
+  const replacesManualChoice = selected && broker.selection?.via === "manual" && selected.key !== suggestion?.key;
   const [saving, setSaving] = useState(false);
   const [rates, setRates] = useState<Rate[]>([]);
   useEffect(() => {
@@ -48,25 +73,26 @@ export function ConfirmForm({ d, lang, manual = false }: { d: Dictionary; lang: 
   const [notice, setNotice] = useState<string | null>(null);
   const [confidence, setConfidence] = useState<Record<ProposalField, Confidence>>(manual ? allHigh : sampleProposal.confidence);
   const [values, setValues] = useState<Values>(() => manual ? {
-    bahtPaid: "", fee: "", kyatPromised: "", kyatReceived: "", date: today(), broker: "",
+    bahtPaid: "", fee: "", kyatPromised: "", kyatReceived: "", date: today(),
   } : {
     bahtPaid: text(sampleProposal.bahtPaid), fee: text(sampleProposal.fee),
     kyatPromised: text(sampleProposal.kyatPromised), kyatReceived: text(sampleProposal.kyatReceived),
-    date: String(sampleProposal.date), broker: String(sampleProposal.broker),
+    date: String(sampleProposal.date),
   });
 
   useEffect(() => {
     // The capture screen leaves the reader's answer in sessionStorage, which only exists in the browser.
     const result = takeExtractResult() as ExtractResponse | null;
     if (manual || !result) return;
+    dispatchBroker({ type: "edit", nickname: "" });
     /* eslint-disable react-hooks/set-state-in-effect */
     if (result.status === "ok") {
       const p = result.proposal;
-      setValues({ bahtPaid: text(p.bahtPaid), fee: text(p.fee), kyatPromised: text(p.kyatPromised), kyatReceived: text(p.kyatReceived), date: p.date, broker: "" });
+      setValues({ bahtPaid: text(p.bahtPaid), fee: text(p.fee), kyatPromised: text(p.kyatPromised), kyatReceived: text(p.kyatReceived), date: p.date });
       setConfidence(p.confidence);
       setMode("photo");
     } else {
-      setValues({ bahtPaid: "", fee: "", kyatPromised: "", kyatReceived: "", date: today(), broker: "" });
+      setValues({ bahtPaid: "", fee: "", kyatPromised: "", kyatReceived: "", date: today() });
       setConfidence(allHigh);
       setNotice(noticeFor(result, d));
       setMode("manual");
@@ -93,14 +119,14 @@ export function ConfirmForm({ d, lang, manual = false }: { d: Dictionary; lang: 
 
   async function save(event: React.FormEvent) {
     event.preventDefault();
-    if (saving || rate === null) return;
+    if (saving || rate === null || (canShare && sharing && !selected)) return;
     setSaving(true);
     const { id, savedTo } = await saveEntry({
       source: mode,
-      date: values.date, broker: values.broker.trim(), bahtPaid: baht, fee: num("fee") || 0,
+      date: values.date, broker: broker.nickname.trim(), bahtPaid: baht, fee: num("fee") || 0,
       kyatPromised: Number.isFinite(promised) ? promised : null, kyatReceived: Number.isFinite(received) ? received : null,
     });
-    if (sharing && savedTo === "cloud") await shareRate(id, brokerKey);
+    if (sharing && selected && savedTo === "cloud") await shareRate(id, selected.key);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setSaved(true);
     setTimeout(() => router.push("/passbook"), reduced ? 0 : 900);
@@ -144,26 +170,49 @@ export function ConfirmForm({ d, lang, manual = false }: { d: Dictionary; lang: 
           </div>
           <div className="field">
             <label htmlFor="broker"><span>{d.fieldBroker}</span></label>
-            <input id="broker" type="text" value={values.broker} aria-describedby="broker-hint" onChange={(event) => setValues({ ...values, broker: event.target.value })} />
+            <input id="broker" type="text" ref={brokerInput} value={broker.nickname} aria-describedby="broker-hint"
+              onChange={(event) => dispatchBroker({ type: "edit", nickname: event.target.value })} />
           </div>
         </div>
         <p id="broker-hint" className="field-hint">{d.fieldBrokerHint}</p>
+        <div role="status" className="field-hint">
+          {directoryRequest && directory === undefined ? d.brokerDirectoryLoading
+            : directory === null || directory?.source === "sample" ? d.brokerDirectoryOffline
+            : directory?.brokers.length === 0 ? d.brokerDirectoryEmpty : null}
+        </div>
+        <div aria-live="polite">
+          {suggestion && <div className={styles.suggestion}>
+            <button type="button" className="button secondary" disabled={saving}
+              aria-describedby={replacesManualChoice ? "broker-suggestion-hint" : undefined}
+              onClick={() => {
+                dispatchBroker({ type: "accept", label: suggestion.label, key: canShare ? suggestion.key : undefined });
+                brokerInput.current?.focus();
+              }}>
+              {d.brokerSuggestion.replace("{broker}", () => suggestion.label)}
+              {suggestion.is_sample && <SampleBadge d={d} />}
+            </button>
+            {replacesManualChoice && <p id="broker-suggestion-hint" className="field-hint">{d.brokerSuggestionChangesShare}</p>}
+          </div>}
+        </div>
       </div>
 
-      {isCloudConfigured() && <div className="field">
+      {canShare && <div className={`field ${styles.share}`}>
         <label htmlFor="share-rate">
           <input id="share-rate" type="checkbox" checked={sharing} disabled={saving}
-            onChange={event => setSharing(event.target.checked)} />
+            onChange={event => {
+              setSharing(event.target.checked);
+              if (!event.target.checked && broker.selection?.via === "manual") dispatchBroker({ type: "select", key: "" });
+            }} />
           {d.shareRate}
         </label>
         {sharing && <>
           <label htmlFor="share-broker">{d.shareBroker}</label>
-          <select id="share-broker" required value={brokerKey} disabled={saving} aria-describedby="share-note"
-            onChange={event => setBrokerKey(event.target.value)}>
+          <select id="share-broker" required value={selected?.key ?? ""} disabled={saving} aria-describedby="share-note"
+            onChange={event => dispatchBroker({ type: "select", key: event.target.value })}>
             <option value="">{d.shareBrokerChoose}</option>
-            {COMMUNITY_BROKERS.map(b => <option key={b.key} value={b.key}>{b.label}</option>)}
+            {directory.brokers.map(b => <option key={b.key} value={b.key}>{b.label}{b.is_sample ? ` · ${d.sampleBadge}` : ""}</option>)}
           </select>
-          <p id="share-note" className="field-hint">{d.shareRateNote}</p>
+          <p id="share-note" className="field-hint">{d.shareRateNote} {d.shareBrokerIndependent}</p>
         </>}
       </div>}
 

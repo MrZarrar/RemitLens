@@ -4,13 +4,18 @@ import {
   loadBrokerReviews, loadMyBrokerReview, publishBrokerReview, withdrawBrokerReview,
 } from "./broker-reviews";
 
+const { revalidatePath } = vi.hoisted(() => ({ revalidatePath: vi.fn() }));
+vi.mock("next/cache", () => ({ revalidatePath }));
 vi.mock("./supabase/client", () => ({ getSupabase: vi.fn() }));
 const key = "broker-e";
 const draft = { payment: "as_agreed", timing: null, fees: null, note: "SAMPLE: Arrived." } as const;
 const review = { ...draft, review_id: "review-e" };
 const ownedReview = { ...review, revision: "revision-e" };
 
-beforeEach(() => vi.mocked(getSupabase).mockReturnValue(null));
+beforeEach(() => {
+  revalidatePath.mockReset();
+  vi.mocked(getSupabase).mockReturnValue(null);
+});
 
 function client(hasSession: boolean) {
   let session = hasSession ? {} : null;
@@ -100,4 +105,32 @@ it("surfaces cloud unavailability without returning fake reviews", async () => {
   const signal = new AbortController().signal;
   await expect(loadBrokerReviews(key, null, signal)).rejects.toMatchObject({ message: "review_unavailable" });
   await expect(publishBrokerReview(key, draft, true, null)).rejects.toMatchObject({ message: "review_unavailable" });
+});
+
+it("invalidates Community after publish, edit, and withdrawal, leaving failed mutations alone", async () => {
+  const { rpc } = client(true);
+  const edited = { ...ownedReview, payment: "different", revision: "revision-edited" };
+  rpc.mockReturnValueOnce({ data: [ownedReview] })
+    .mockReturnValueOnce({ data: [edited] })
+    .mockReturnValueOnce({ error: { message: "review_changed" } })
+    .mockReturnValueOnce({ data: false })
+    .mockReturnValueOnce({ data: true });
+  await publishBrokerReview(key, draft, true, null);
+  expect(revalidatePath).toHaveBeenCalledExactlyOnceWith("/community");
+  await publishBrokerReview(key, { ...draft, payment: "different" }, true, ownedReview);
+  expect(revalidatePath).toHaveBeenCalledTimes(2);
+  await expect(publishBrokerReview(key, draft, true, ownedReview)).rejects.toMatchObject({ message: "review_changed" });
+  await expect(withdrawBrokerReview(key, review.review_id)).rejects.toMatchObject({ message: "review_changed" });
+  expect(revalidatePath).toHaveBeenCalledTimes(2);
+  await withdrawBrokerReview(key, review.review_id);
+  expect(revalidatePath.mock.calls).toEqual([["/community"], ["/community"], ["/community"]]);
+});
+
+it("preserves successful writes when cache invalidation fails", async () => {
+  const { rpc } = client(true);
+  rpc.mockReturnValueOnce({ data: [ownedReview] }).mockReturnValueOnce({ data: true });
+  revalidatePath.mockImplementation(() => { throw new Error("SAMPLE cache unavailable"); });
+  await expect(publishBrokerReview(key, draft, true, null)).resolves.toEqual(ownedReview);
+  await expect(withdrawBrokerReview(key, review.review_id)).resolves.toBeUndefined();
+  expect(revalidatePath).toHaveBeenCalledTimes(2);
 });

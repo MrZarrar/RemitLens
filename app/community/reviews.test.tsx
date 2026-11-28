@@ -18,6 +18,10 @@ vi.mock("@/lib/i18n/server", () => ({ getI18n: vi.fn() }));
 vi.mock("@/lib/supabase/server", () => ({ getServerSupabase: vi.fn() }));
 vi.mock("@/lib/supabase/client", () => ({ isCloudConfigured: () => true }));
 
+function queryPage(data: object[]) {
+  return { order: () => ({ abortSignal: () => ({ range: async () => ({ data, count: data.length }) }) }) };
+}
+
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(new Date("2026-11-28T12:00:00Z"));
@@ -70,12 +74,11 @@ it("shows the cloud message for a catalogue link when the label cannot be loaded
 it.each([true, false])("links registered brokers exactly once when recent rates are mixed or empty (%s)", async mixed => {
   const current = { key: "sample-current", label: "SAMPLE Current", is_sample: false };
   const quiet = { key: "sample-quiet", label: "SAMPLE Quiet", is_sample: false };
-  const rpc = () => ({ order: () => ({ range: async () => ({
-    data: mixed ? [{ broker_key: current.key, label: current.label, reports: 3, workers: 2,
-      median_rate: null, first_week: "2026-11-02", last_week: "2026-11-09", has_sample: false }] : [],
-    count: mixed ? 1 : 0,
-  }) }) });
-  const from = () => ({ select: () => ({ order: () => ({ range: async () => ({ data: [current, quiet], count: 2 }) }) }) });
+  const rpc = (name: string) => queryPage(name === "community_rates" && mixed
+    ? [{ broker_key: current.key, label: current.label, reports: 3, workers: 2,
+      median_rate: null, first_week: "2026-11-02", last_week: "2026-11-09", has_sample: false }]
+    : []);
+  const from = () => ({ select: () => queryPage([current, quiet]) });
   vi.mocked(getServerSupabase).mockReturnValue({ rpc, from } as unknown as ReturnType<typeof getServerSupabase>);
   const html = renderToStaticMarkup(await Community());
   expect(html.match(/href="\/community\/reviews\//g)).toHaveLength(2);
@@ -105,4 +108,28 @@ it("marks the Community tab on nested reviews and the board and provides a retur
   vi.mocked(usePathname).mockReturnValue("/community-guide");
   const other = renderToStaticMarkup(<Chrome dictionary={en} lang="en">{null}</Chrome>);
   expect(other.match(/<a[^>]*href="\/community"[^>]*>/)?.[0]).not.toContain("aria-current");
+});
+
+it.each([["en", en], ["my", my]] as const)("renders ranking, worker-reported issues and the visible rate in %s", async (lang, dictionary) => {
+  vi.mocked(getI18n).mockResolvedValue({ lang, dictionary });
+  const current = { key: "sample-ranked", label: "SAMPLE Ranked", is_sample: false };
+  const withheld = { key: "sample-hidden", label: "SAMPLE Hidden", is_sample: false };
+  const rate = { broker_key: current.key, label: current.label, reports: 6, workers: 5,
+    median_rate: 145.6, first_week: "2026-11-02", last_week: "2026-11-09", has_sample: false };
+  const queries = {
+    community_rates: [rate, { ...rate, broker_key: withheld.key, workers: 4, median_rate: 250 }],
+    broker_review_summaries: [{ broker_key: current.key, total: 24, positive: 18, negative: 4, issues: 2 }],
+  };
+  const rpc = (name: keyof typeof queries) => queryPage(queries[name]);
+  const from = () => ({ select: () => queryPage([current, withheld]) });
+  vi.mocked(getServerSupabase).mockReturnValue({ rpc, from } as unknown as ReturnType<typeof getServerSupabase>);
+  const html = renderToStaticMarkup(await Community());
+  expect(html).toContain(dictionary.communityRankingNote);
+  expect(html).toContain(dictionary.communityRank.replace("{rank}", "1"));
+  expect(html).toContain(dictionary.communityReviewCounts.replace("{positive}", "18").replace("{total}", "24"));
+  expect(html).toContain(dictionary.communityReviewCounts.replace("{positive}", "0").replace("{total}", "0"));
+  expect(html).toContain(dictionary.communityPaymentIssues.replace("{count}", "2"));
+  expect(html).toContain("145.6");
+  expect(html).toContain(dictionary.notEnoughReports);
+  expect(html).not.toContain(">250");
 });

@@ -281,3 +281,51 @@ it("accepts a note of exactly 300 code points including supplementary characters
   const note = "က" + "👍".repeat(299);
   expect(await put({ note })).toMatchObject({ note });
 });
+
+it("summarizes all published reviews, including pre-migration and note-only rows, with aggregate-only grants", async () => {
+  const summarySql = await readFile(new URL("migrations/20261128160000_broker_review_summaries.sql", import.meta.url), "utf8");
+  await db.exec(`
+    insert into private.broker_reviews (broker_key, owner_hash, payment, note)
+    select 'broker-e', 'SAMPLE historical ' || n, 'as_agreed', null
+    from generate_series(1, 25) n;
+  `);
+  await account(a);
+  const saved = await put({ payment: "different", timing: "not_arrived", fees: "clear" });
+  await account(b);
+  await put({ timing: "late", fees: "unclear" });
+  await db.exec("reset role");
+  await db.exec(summarySql);
+  await db.exec(summarySql);
+  const summaries = () => db.query("select * from public.broker_review_summaries() order by broker_key");
+
+  await db.exec("set role anon");
+  expect((await read()).rows).toHaveLength(21);
+  expect((await summaries()).rows).toEqual([
+    { broker_key: broker, total: 27, positive: 25, negative: 2, issues: 1 },
+    { broker_key: upgradeBroker, total: 1, positive: 0, negative: 0, issues: 0 },
+  ]);
+  expect((await db.query("select median_rate, workers from community_rates()")).rows)
+    .toEqual([{ median_rate: null, workers: 4 }]);
+
+  await account(a);
+  await put({ fees: "clear", expected: saved });
+  expect((await summaries()).rows[0]).toEqual({ broker_key: broker, total: 27, positive: 26, negative: 1, issues: 0 });
+  expect((await withdraw(saved.review_id)).rows).toEqual([{ withdrawn: true }]);
+  expect((await summaries()).rows[0]).toEqual({ broker_key: broker, total: 26, positive: 25, negative: 1, issues: 0 });
+  await db.exec("set role service_role");
+  await expect(summaries()).rejects.toMatchObject({ code: "42501" });
+});
+
+it.each([
+  ["different", null, null, 0, 1, 1],
+  [null, "not_arrived", null, 0, 1, 1],
+  ["as_agreed", null, "unexpected", 0, 1, 0],
+  [null, "on_time", null, 1, 0, 0],
+])("classifies guided choices %s / %s / %s independently", async (payment, timing, fees, positive, negative, issues) => {
+  const sql = await readFile(new URL("migrations/20261128160000_broker_review_summaries.sql", import.meta.url), "utf8");
+  await db.exec(sql);
+  await account(a);
+  await put({ payment, timing, fees });
+  expect((await db.query("select * from broker_review_summaries() where broker_key = $1", [broker])).rows)
+    .toEqual([{ broker_key: broker, total: 1, positive, negative, issues }]);
+});

@@ -1,3 +1,4 @@
+import { revalidateCommunityReviews } from "@/app/community/review-actions";
 import { getSupabase } from "./supabase/client";
 import { ensureSession, getSession } from "./supabase/session";
 
@@ -39,6 +40,11 @@ export async function loadMyBrokerReview(broker: string, signal: AbortSignal): P
   return (data as OwnBrokerReview[])[0] ?? null;
 }
 
+async function refreshCommunity() {
+  // A refresh failure must not turn a committed write into a failed review.
+  await revalidateCommunityReviews().catch(() => {});
+}
+
 export async function publishBrokerReview(
   broker: string, draft: ReviewDraft, consent: boolean, expected: Pick<OwnBrokerReview, "review_id" | "revision"> | null,
 ) {
@@ -57,6 +63,7 @@ export async function publishBrokerReview(
   if (error) throw error;
   const review = (data as OwnBrokerReview[] | null)?.[0];
   if (!review) throw new Error("review_unavailable");
+  await refreshCommunity();
   return review;
 }
 
@@ -66,4 +73,5 @@ export async function withdrawBrokerReview(broker: string, id: string) {
   const { data, error } = await client.rpc("withdraw_broker_review", { p_broker_key: broker, p_review_id: id });
   if (error) throw error;
   if (data !== true) throw new Error("review_changed");
+  await refreshCommunity();
 }
