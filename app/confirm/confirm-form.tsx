@@ -13,6 +13,8 @@ import { takeExtractResult } from "@/lib/extraction/handoff";
 import type { Confidence, ExtractResponse, ProposalField } from "@/lib/extraction/schema";
 import { Icon } from "../components/line-icon";
 import { BenchmarkNote, benchmarksFor, RateScale } from "../components/rate-scale";
+import { parseEntry } from "@/lib/ledger/entry";
+import { useUnsavedEntry } from "../components/use-unsaved-entry";
 import { PaymentBreakdown } from "../components/payment-breakdown";
 import { Difference, SampleBadge, Stamp } from "../components/ui";
 
@@ -45,6 +47,9 @@ export function ConfirmForm({ d, lang, manual = false }: { d: Dictionary; lang: 
     if (isCloudConfigured()) loadRates().then(setRates);
   }, []);
   const [saved, setSaved] = useState(false);
+  const [dirty, setDirty] = useState(false);
+  const [saveProblem, setSaveProblem] = useState<string | null>(null);
+  useUnsavedEntry(dirty && !saved, d.leaveDraft);
   const [mode, setMode] = useState<Mode>(manual ? "manual" : "sample");
   const [notice, setNotice] = useState<string | null>(null);
   const [confidence, setConfidence] = useState<Record<ProposalField, Confidence>>(manual ? allHigh : sampleProposal.confidence);
@@ -66,6 +71,7 @@ export function ConfirmForm({ d, lang, manual = false }: { d: Dictionary; lang: 
       setValues({ bahtPaid: text(p.bahtPaid), fee: text(p.fee), kyatPromised: text(p.kyatPromised), kyatReceived: text(p.kyatReceived), date: p.date, broker: "" });
       setConfidence(p.confidence);
       setMode("photo");
+      setDirty(true);
     } else {
       setValues({ bahtPaid: "", fee: "", kyatPromised: "", kyatReceived: "", date: today(), broker: "" });
       setConfidence(allHigh);
@@ -85,26 +91,29 @@ export function ConfirmForm({ d, lang, manual = false }: { d: Dictionary; lang: 
   const benchmarks = isCloudConfigured() ? benchmarksFor(rates, values.date) : undefined;
   const benchmark = benchmarks ? benchmarks.border?.kyatPerBaht ?? NaN : sampleBenchmarks.border.rate;
   const rate = rateGot(kyat, baht);
+  let valid = false;
+  try { parseEntry(values); valid = true; } catch { /* Required fields remain editable. */ }
   const fields = [
     { key: "bahtPaid", label: d.fieldBahtPaid, unit: "THB", required: true },
-    { key: "fee", label: d.fieldFee, unit: "THB", required: false },
+    { key: "fee", label: d.fieldFee, unit: "THB", required: true },
     { key: "kyatPromised", label: d.fieldKyatPromised, unit: "MMK", required: false },
     { key: "kyatReceived", label: d.fieldKyatReceived, unit: "MMK", required: false, hint: d.fieldKyatReceivedHint },
   ] as const;
 
   async function save(event: React.FormEvent) {
     event.preventDefault();
-    if (saving || rate === null) return;
-    setSaving(true);
-    const { id, savedTo } = await saveEntry({
-      source: mode,
-      date: values.date, broker: values.broker.trim(), bahtPaid: baht, fee: num("fee") || 0,
-      kyatPromised: Number.isFinite(promised) ? promised : null, kyatReceived: Number.isFinite(received) ? received : null,
-    });
-    if (sharing && savedTo === "cloud") await shareRate(id, brokerKey);
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setSaved(true);
-    setTimeout(() => router.push("/passbook"), reduced ? 0 : 900);
+    if (saving || saved || !valid) return;
+    setSaving(true); setSaveProblem(null);
+    try {
+      const { id, savedTo } = await saveEntry({ ...parseEntry(values), source: mode });
+      const shared = !sharing || (savedTo === "cloud" && await shareRate(id, brokerKey));
+      setSaved(true); setDirty(false);
+      if (!shared) { setSaveProblem(d.shareFailed); setSaving(false); return; }
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setTimeout(() => router.push("/passbook"), reduced ? 0 : 900);
+    } catch {
+      setSaveProblem(d.saveFailed); setSaving(false);
+    }
   }
 
   const low = (key: ProposalField) => mode === "photo" || mode === "sample" ? confidence[key] === "low" : false;
@@ -114,7 +123,10 @@ export function ConfirmForm({ d, lang, manual = false }: { d: Dictionary; lang: 
     {notice && <p className="capture-problem" role="status"><Icon name="alert" />{notice}</p>}
     <p className="intro">{mode === "manual" ? d.confirmIntroManual : d.confirmIntro}</p>
     {mode === "sample" && <p className="sample-note">{d.confirmSampleNote}</p>}
+    {saveProblem && <p role="alert" className="capture-problem">{saveProblem}</p>}
+    {saved && <Link className="button primary" href="/passbook">{d.navPassbook}</Link>}
     <form onSubmit={save} className="ledger-form">
+      <fieldset disabled={saving || saved}>
       <div className="fields">
         {fields.map((field) => {
           const { key, label, unit, required } = field;
@@ -127,7 +139,7 @@ export function ConfirmForm({ d, lang, manual = false }: { d: Dictionary; lang: 
               aria-describedby={[isLow ? `${key}-confidence` : "", hint ? `${key}-hint` : ""].filter(Boolean).join(" ") || undefined}
               onChange={(event) => {
                 const raw = event.target.value.replaceAll(",", "");
-                if (/^\d*(\.\d{0,2})?$/.test(raw)) setValues({ ...values, [key]: event.target.value });
+                if (/^\d*(\.\d{0,2})?$/.test(raw)) { setValues({ ...values, [key]: event.target.value }); setDirty(true); }
               }}
               onBlur={() => {
                 const raw = values[key].replaceAll(",", "");
@@ -141,11 +153,11 @@ export function ConfirmForm({ d, lang, manual = false }: { d: Dictionary; lang: 
             <label htmlFor="date"><span>{d.fieldDate}</span>{!low("date") && mode !== "manual" && <Icon name="check" className="confidence-check" />}</label>
             {low("date") && <p className="check-note" id="date-confidence"><Icon name="alert" />{d.checkThis}</p>}
             <input id="date" lang="en" type="date" required value={values.date} aria-describedby={low("date") ? "date-confidence" : undefined}
-              onChange={(event) => setValues({ ...values, date: event.target.value })} />
+              onChange={(event) => { setValues({ ...values, date: event.target.value }); setDirty(true); }} />
           </div>
           <div className="field">
             <label htmlFor="broker"><span>{d.fieldBroker}</span></label>
-            <input id="broker" type="text" value={values.broker} aria-describedby="broker-hint" onChange={(event) => setValues({ ...values, broker: event.target.value })} />
+            <input id="broker" type="text" maxLength={40} value={values.broker} aria-describedby="broker-hint" onChange={(event) => { setValues({ ...values, broker: event.target.value }); setDirty(true); }} />
           </div>
         </div>
         <p id="broker-hint" className="field-hint">{d.fieldBrokerHint}</p>
@@ -168,6 +180,7 @@ export function ConfirmForm({ d, lang, manual = false }: { d: Dictionary; lang: 
         </>}
       </div>}
 
+      </fieldset>
       <PaymentBreakdown d={d} principal={Number.isFinite(baht) ? baht : null} fee={Number.isFinite(num("fee")) ? num("fee") : null}
         promised={Number.isFinite(promised) ? promised : null} received={Number.isFinite(received) ? received : null} />
       <section className="result" aria-live="polite" aria-atomic="true">
@@ -188,10 +201,10 @@ export function ConfirmForm({ d, lang, manual = false }: { d: Dictionary; lang: 
       {benchmarks ? <BenchmarkNote d={d} lang={lang} benchmarks={benchmarks} /> : <p className="benchmark-note">{d.benchmarkNote}</p>}
 
       <div className="form-actions">
-        <button className="button primary" type="submit" disabled={saving || rate === null}>{d.confirmSave}</button>
+        <button className="button primary" type="submit" disabled={saving || saved || !valid}>{d.confirmSave}</button>
         <Link className="button quiet" href="/capture">{d.confirmRestart}</Link>
       </div>
-      <p className="save-note">{isCloudConfigured() ? d.confirmSavedPrivately : d.confirmNotSaved}</p>
+      <p className="save-note">{isCloudConfigured() ? d.cloudSaveIntent : d.storageSession}</p>
     </form>
   </>;
 }

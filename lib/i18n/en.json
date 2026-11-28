@@ -92,5 +92,8 @@
   "provisionalComparison": "Provisional comparison: includes amounts promised but not yet received.",
   "missingComparisons": "{count} entries have no dated benchmark and are excluded from the comparison.",
   "benchmarkContext": "Dated context only, not a guaranteed offer or recoverable loss.",
-  "noBenchmark": "No benchmark available for this date."
+  "noBenchmark": "No benchmark available for this date.",
+  "saveFailed": "Could not save this entry. Your numbers are still here. Check storage or connection, then retry.",
+  "shareFailed": "Your entry was saved, but its rate was not shared. You can open your passbook.",
+  "cloudSaveIntent": "Save attempts your private cloud passbook. If unavailable, the passbook will label a session-only copy."
 }
