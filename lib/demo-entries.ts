@@ -37,3 +37,18 @@ export function takeJustSaved(): string | null {
   if (id) sessionStorage.removeItem(JUST_SAVED);
   return id;
 }
+
+export function updateDemoEntry(entry: Entry) {
+  const entries = readDemoEntries();
+  const index = entries.findIndex(e => e.id === entry.id);
+  if (index < 0) throw new Error("missing_entry");
+  entries[index] = entry;
+  sessionStorage.setItem(KEY, JSON.stringify(entries));
+}
+
+export function deleteDemoEntry(id: string) {
+  const entries = readDemoEntries();
+  if (!entries.some(e => e.id === id)) throw new Error("missing_entry");
+  sessionStorage.setItem(KEY, JSON.stringify(entries.filter(e => e.id !== id)));
+  if (peekJustSaved() === id) sessionStorage.removeItem(JUST_SAVED);
+}

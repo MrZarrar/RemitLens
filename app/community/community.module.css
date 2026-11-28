@@ -1,6 +1,57 @@
+.rankingNote {
+  margin: 0 0 14px;
+}
+
+li.brokerRow {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 38%);
+  overflow-wrap: anywhere;
+  gap: 10px 12px;
+}
+
+.brokerName {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.rank {
+  color: var(--cover);
+  font-weight: 700;
+  margin-top: 3px;
+}
+
+.brokerRow :global(.thin-note) {
+  justify-self: end;
+  max-width: none;
+}
+
+.reviewSummary {
+  grid-column: 1 / -1;
+}
+
+.issue {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-top: 6px;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: var(--amber-bg);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.issue svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--amber);
+}
+
 .reviewLink {
-  grid-column: 2 / -1;
+  grid-column: 1 / -1;
   justify-self: start;
-  margin-top: -8px;
+  margin-top: -6px;
   padding-inline-end: 8px;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useHiddenAmounts } from "../components/amount-privacy";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Dictionary } from "@/lib/i18n/server";
@@ -11,6 +12,7 @@ const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // same limit as lib/extraction/sanit
 type Problem = "too_large" | "wrong_type";
 
 export function CaptureOptions({ d }: { d: Dictionary }) {
+  const hidden = useHiddenAmounts();
   const router = useRouter();
   const [reading, setReading] = useState(false);
   const [problem, setProblem] = useState<Problem | null>(null);
@@ -45,8 +47,8 @@ export function CaptureOptions({ d }: { d: Dictionary }) {
       <span className="corner tl" /><span className="corner tr" /><span className="corner bl" /><span className="corner br" />
       <span className="slip" aria-hidden="true">
         <span className="slip-line w70" /><span className="slip-line w45" />
-        <span className="slip-amount">฿ 6,000</span>
-        <span className="slip-line w60" /><span className="slip-amount small">K 852,000</span>
+        <span className="slip-amount">{hidden ? "••••" : "฿ 6,000"}</span>
+        <span className="slip-line w60" /><span className="slip-amount small">{hidden ? "••••" : "K 852,000"}</span>
       </span>
       <span className="shutter"><Icon name="camera" /><span>{reading ? d.captureReading : d.captureTakePhoto}</span></span>
       <input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" disabled={reading} onChange={read} />
@@ -55,9 +57,12 @@ export function CaptureOptions({ d }: { d: Dictionary }) {
       {problem && <span className="capture-problem"><Icon name="alert" />{problem === "too_large" ? d.captureTooLarge : d.captureWrongType}</span>}
     </p>
     <div className="capture-actions">
+      <Link className="button quiet" href="/confirm?mode=manual" aria-disabled={reading}
+        onClick={event => { if (reading) event.preventDefault(); }}><Icon name="book" /><span>{d.captureManual}</span></Link>
       <label className="button quiet file-button"><Icon name="photo" /><span>{d.captureChoosePhoto}</span>
         <input type="file" accept="image/jpeg,image/png,image/webp" disabled={reading} onChange={read} />
       </label>
+      <Link className="button quiet" href="/calculator"><Icon name="money" /><span>{d.calculatorTitle}</span></Link>
       <Link className="text-link" href="/confirm" onClick={() => takeExtractResult()}>{d.captureUseSample}</Link>
     </div>
     <p className="privacy-note"><Icon name="shield" /><span>{d.capturePrivacy}</span></p>
