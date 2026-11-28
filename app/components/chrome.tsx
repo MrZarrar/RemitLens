@@ -27,8 +27,10 @@ export function Chrome({ dictionary: d, lang, children }: { dictionary: Dictiona
     <main className="page-shell">{children}</main>
     <nav className="bottom-nav"><div className="tabs">
       {tabs.map((tab) => {
-        const active = pathname === tab.href || (tab.href === "/capture" && pathname === "/confirm");
-        return <Link key={tab.href} href={tab.href} className={`tab ${active ? "active" : ""}`} aria-current={active ? "page" : undefined}>
+        const communitySubpage = tab.href === "/community" && pathname?.startsWith("/community/");
+        const currentPage = pathname === tab.href || (tab.href === "/capture" && pathname === "/confirm");
+        const current = currentPage ? "page" : communitySubpage ? "location" : undefined;
+        return <Link key={tab.href} href={tab.href} className={`tab ${current ? "active" : ""}`} aria-current={current}>
           <Icon name={tab.icon} /><span>{tab.label}</span>
         </Link>;
       })}

@@ -42,6 +42,7 @@ A phone-first remittance passbook for Myanmar workers in Thailand: photograph a 
 - Working opt-in sharing through `share_rate`: verify entry ownership, valid broker and rate, derive shared values on the trusted side, and prevent duplicate contributions under the agreed reporting rules.
 - Use a contributor hash to count contributors without exposing account IDs in reports; keep individual reports private and publish medians and counts only.
 - A median requires 5 distinct worker accounts. Anonymous accounts cannot prove 5 unique people; disclose that limitation.
+- Workers can choose to publish guided feedback, a short written review or both under a shared broker label, including when a rate is withheld. Reviews describe individual experiences and do not certify brokers.
 - Seed synthetic reports for Brokers A to E, all labelled SAMPLE. Broker E starts at 4 contributors; one new eligible demo contribution makes its median appear.
 - The threshold and seed counts are agreed demo parameters, not research findings. T2 specifies reporting windows, hash protection, retention and acceptance checks.
 
@@ -65,7 +66,8 @@ A phone-first remittance passbook for Myanmar workers in Thailand: photograph a 
 - Strip image metadata with sharp before model processing. Read each photo for extraction and retain no photo in the app, database or logs.
 - If the CLI requires an image file, use a private temporary file and delete it on success, failure and timeout. Do not claim RAM-only processing unless verified.
 - Model processing is third-party processing. Use synthetic inputs and check the demo account’s data controls; no claim about provider retention without evidence.
-- Sharing is off by default and per entry. Explain what is shared and the limits of withdrawal before consent; no photos, amounts or exact transaction dates in public aggregates.
+- Rate sharing is off by default and per entry. Explain what is shared and the limits of withdrawal before consent; no photos, amounts or exact transaction dates in public aggregates.
+- Broker reviews require separate consent. Public records contain the worker's choices, their written note and a review key for pagination. The form asks workers to omit names, contact information, locations, IDs and transfer details. Server checks catch common contact formats. The same anonymous account can edit or withdraw its review.
 - Contributor hashes and thresholds reduce exposure; they do not guarantee anonymity or stop one person creating multiple accounts. A real deployment needs further safety review.
 - Keep secrets out of Git; `.env.example` contains placeholders only. Enforce ledger access with row-level security and test isolation between accounts.
 

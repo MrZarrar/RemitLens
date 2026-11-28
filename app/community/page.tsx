@@ -1,49 +1,56 @@
+import Link from "next/link";
 import { getI18n } from "@/lib/i18n/server";
 import { formatDateRange, formatNumber } from "@/lib/i18n/format";
 import { loadCommunityRates, type CommunityBroker } from "@/lib/community";
 import { SampleBadge } from "../components/ui";
 import { Icon } from "../components/line-icon";
 import { RateScale } from "../components/rate-scale";
+import styles from "./community.module.css";
+
+function ReviewLink({ broker, label }: { broker: CommunityBroker; label: string }) {
+  return <Link href={`/community/reviews/${encodeURIComponent(broker.key)}`}
+    className={`text-link ${styles.reviewLink}`} aria-label={`${label} · ${broker.label}`}>
+    {label}
+  </Link>;
+}
 
 export default async function Community() {
   const { dictionary: d, lang } = await getI18n();
-  const { brokers, source, hasSample } = await loadCommunityRates();
+  const { brokers, hasSample } = await loadCommunityRates();
   const shown = brokers.filter((b): b is CommunityBroker & { medianRate: number } => b.medianRate !== null)
     .sort((a, b) => b.medianRate - a.medianRate);
   const hidden = brokers.filter(b => b.medianRate === null);
-  const first = brokers.map(b => b.firstDate).sort()[0];
+  const allSample = hasSample && brokers.every(b => b.isSample);
+  const first = brokers.map(b => b.firstDate).filter(date => date !== null).sort()[0];
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(new Date());
-  const latest = brokers.map(b => b.lastDate).sort().at(-1) ?? today;
-  const last = latest > today ? today : latest;
+  const latest = brokers.map(b => b.lastDate).filter(date => date !== null).sort().at(-1);
+  const last = latest && latest > today ? today : latest;
   return <>
-    <div className="page-heading"><h1>{d.communityTitle}</h1>{(source === "sample" || hasSample) && <SampleBadge d={d} />}</div>
-    {first && <p className="intro">{formatDateRange(first, last, lang)}</p>}
+    <div className="page-heading"><h1>{d.communityTitle}</h1>{allSample && <SampleBadge d={d} />}</div>
+    {first && last && first <= last && <p className="intro">{formatDateRange(first, last, lang)}</p>}
 
-    <section className="board">
+    {shown.length > 0 && <section className="board">
       <RateScale d={d} marks={shown.map((b) => ({ label: b.label.replace(/^Broker /, ""), rate: b.medianRate }))} />
-    </section>
+    </section>}
 
-    <ol className="ledger">
-      {shown.map((b) => <li key={b.key} className="ledger-row broker-row">
+    {brokers.length === 0 && <p className="muted">{d.noCommunityBrokers}</p>}
+    {brokers.length > 0 && <ol className="ledger">
+      {[...shown, ...hidden].map(b => <li key={b.key} className={`ledger-row broker-row${b.medianRate === null ? " is-thin" : ""}`}>
         <span className="broker-letter" aria-hidden="true">{b.label.replace(/^Broker /, "")}</span>
         <div className="ledger-main">
           <p className="ledger-broker">{b.label}</p>
-          <p className="muted small">{formatNumber(b.reports)} {d.reports}</p>
+          {b.isSample && !allSample && <SampleBadge d={d} />}
+          {b.reports !== null && b.reports > 0 && <p className="muted small">{formatNumber(b.reports)} {d.reports}</p>}
         </div>
-        <div className="ledger-rate">
+        {b.medianRate !== null ? <div className="ledger-rate">
           <p className="muted small">{d.medianRate}</p>
           <p>{formatNumber(b.medianRate, 1)}</p>
-        </div>
+        </div> : <p className="thin-note">
+          {b.reports === null ? d.communityRatesUnavailable : b.reports === 0 ? d.noRecentReports : d.notEnoughReports}
+        </p>}
+        <ReviewLink broker={b} label={d.reviewLink} />
       </li>)}
-      {hidden.map((b) => <li key={b.key} className="ledger-row broker-row is-thin">
-        <span className="broker-letter" aria-hidden="true">{b.label.replace(/^Broker /, "")}</span>
-        <div className="ledger-main">
-          <p className="ledger-broker">{b.label}</p>
-          <p className="muted small">{formatNumber(b.reports)} {d.reports}</p>
-        </div>
-        <p className="thin-note">{d.notEnoughReports}</p>
-      </li>)}
-    </ol>
+    </ol>}
     <footer className="privacy-note"><Icon name="shield" /><span>{d.communityFooter}</span></footer>
   </>;
 }
