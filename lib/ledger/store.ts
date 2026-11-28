@@ -1,5 +1,5 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { getSupabase } from "@/lib/supabase/client";
+import { ensureSession } from "@/lib/supabase/session";
 import { addDemoEntry, markJustSaved, peekJustSaved, readDemoEntries, type Entry } from "@/lib/demo-entries";
 import { sampleBenchmarks } from "@/lib/sample-data";
 import type { Rate } from "./calc";
@@ -12,25 +12,6 @@ function warn(step: string) {
     warned.add(step);
     console.warn(`Passbook fallback during ${step}.`);
   }
-}
-
-async function authenticate(client: SupabaseClient) {
-  const session = await client.auth.getSession();
-  if (session.error) throw session.error;
-  if (!session.data.session) {
-    const signIn = await client.auth.signInAnonymously();
-    if (signIn.error) throw signIn.error;
-  }
-}
-
-// Concurrent reads and saves must use the same anonymous identity.
-const pendingSessions = new WeakMap<SupabaseClient, Promise<void>>();
-function ensureSession(client: SupabaseClient) {
-  const pending = pendingSessions.get(client);
-  if (pending) return pending;
-  const session = authenticate(client).finally(() => pendingSessions.delete(client));
-  pendingSessions.set(client, session);
-  return session;
 }
 
 export async function saveEntry(entry: Omit<Entry, "id">): Promise<{ id: string; savedTo: SavedTo }> {
