@@ -95,5 +95,11 @@
   "noBenchmark": "No benchmark available for this date.",
   "saveFailed": "Could not save this entry. Your numbers are still here. Check storage or connection, then retry.",
   "shareFailed": "Your entry was saved, but its rate was not shared. You can open your passbook.",
-  "cloudSaveIntent": "Save attempts your private cloud passbook. If unavailable, the passbook will label a session-only copy."
+  "cloudSaveIntent": "Save attempts your private cloud passbook. If unavailable, the passbook will label a session-only copy.",
+  "calculatorTitle": "Check a quote",
+  "calculatorNote": "Before sending, type the broker’s quoted rate and fee. This calculation does not save or send money.",
+  "quotedRate": "Quoted rate",
+  "estimatedPayout": "Estimated kyat",
+  "effectiveRate": "Rate including fee",
+  "calculatorDisclaimer": "Estimate from your inputs only. Not a guaranteed payout, live market rate, broker recommendation or financial advice."
 }

@@ -13,7 +13,7 @@ Explicit handoff: Mushaf commissioned this task, including necessary changes to 
 3. [x] Add passbook detail, edit/delete and mark-received flows. Explicit deletion confirmation; empty state after last deletion; readonly sample preview; accessible dialog, bilingual labels and save errors.
 4. [x] Show principal, fee, total paid, promised/received amounts and dated benchmark context. Cover comparison includes fees and labels provisional/missing-rate coverage; Confirm separates rate-only comparison and fee. No claim of recoverable loss.
 5. [x] Protect filled Confirm drafts with leave confirmation, browser-unload guard and visible save/share failures/session-only storage. No persisted drafts or extra personal data.
-6. [ ] Add before-send calculator with positive quoted rate, principal and explicit fee. Results are estimates, no saving/reader calls/provider recommendation.
+6. [x] Add before-send calculator with positive quoted rate, principal and explicit fee. Results are estimates, no saving/reader calls/provider recommendation.
 7. [ ] Add selected-entry CSV export with worker-entered/not-official-proof warning, SAMPLE labels, no private nicknames/account IDs, spreadsheet-formula-safe cells and explicit download consent.
 8. [ ] Rename Photo navigation to Add payment, add text receipt statuses and hide-amounts controls on passbook/calculator/Confirm. Hide actual DOM values/labels while hidden, retain no exported-file privacy promise.
 9. [ ] Run verify, review, privacy checks and 390x844 English/Burmese browser flows; update board/log with what was real or mocked. Keep existing fonts/green/indigo/amber visual system and reduced-motion behavior.

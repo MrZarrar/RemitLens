@@ -60,6 +60,7 @@ export function CaptureOptions({ d }: { d: Dictionary }) {
       <label className="button quiet file-button"><Icon name="photo" /><span>{d.captureChoosePhoto}</span>
         <input type="file" accept="image/jpeg,image/png,image/webp" disabled={reading} onChange={read} />
       </label>
+      <Link className="button quiet" href="/calculator"><Icon name="money" /><span>{d.calculatorTitle}</span></Link>
       <Link className="text-link" href="/confirm" onClick={() => takeExtractResult()}>{d.captureUseSample}</Link>
     </div>
     <p className="privacy-note"><Icon name="shield" /><span>{d.capturePrivacy}</span></p>
