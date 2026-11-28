@@ -1,5 +1,6 @@
 "use client";
 
+import { useUnsavedEntry } from "../components/use-unsaved-entry";
 import { useEffect, useRef, useState } from "react";
 import type { Entry } from "@/lib/demo-entries";
 import type { Dictionary, Language } from "@/lib/i18n/server";
@@ -17,6 +18,7 @@ export function EntryDetails({ entry, from, d, lang, onClose, onUpdate, onDelete
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const dirty = JSON.stringify(values) !== JSON.stringify(entryValues(entry));
+  useUnsavedEntry(dirty, d.leaveDraft);
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
     const element = dialog.current;
@@ -59,7 +61,7 @@ export function EntryDetails({ entry, from, d, lang, onClose, onUpdate, onDelete
       <fieldset disabled={busy}>
         {fields.filter(([key]) => mode === "edit" || key === "kyatReceived").map(([key,label,unit]) => <div className="field" key={key}>
           <label htmlFor={`edit-${key}`}>{label} ({unit})</label>
-          <input id={`edit-${key}`} type="number" inputMode="decimal" min={key === "bahtPaid" || key === "kyatPromised" ? 1 : 0}
+          <input id={`edit-${key}`} type="number" inputMode="decimal" min={key === "bahtPaid" ? 0.01 : key === "kyatPromised" ? 1 : 0}
             step={unit === "MMK" ? 1 : "0.01"} required={key === "bahtPaid" || key === "fee" || mode === "received"}
             value={values[key]} onChange={e => setValues({...values,[key]:e.target.value})} />
         </div>)}

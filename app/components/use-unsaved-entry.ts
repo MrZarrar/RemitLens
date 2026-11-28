@@ -12,7 +12,7 @@ export function useUnsavedEntry(active: boolean, message: string) {
       if (next.pathname === location.pathname && next.search === location.search) return;
       if (!window.confirm(message)) { event.preventDefault(); event.stopPropagation(); }
     };
-    // Navigation API supports cancellation of browser history traversal where available.
+    // shortcut: traversal prompts depend on Navigation API support; verify target browsers before rollout.
     const navigation = (window as unknown as { navigation?: EventTarget }).navigation;
     const traverse = (event: Event) => {
       if ((event as Event & { navigationType?: string }).navigationType === "traverse" && event.cancelable && !window.confirm(message)) event.preventDefault();

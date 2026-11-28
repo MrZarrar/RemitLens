@@ -16,6 +16,16 @@ Explicit handoff: Mushaf commissioned this task, including necessary changes to 
 6. [x] Add before-send calculator with positive quoted rate, principal and explicit fee. Results are estimates, no saving/reader calls/provider recommendation.
 7. [x] Add selected-entry CSV export with worker-entered/not-official-proof warning, SAMPLE labels, no private nicknames/account IDs, spreadsheet-formula-safe cells and explicit download consent.
 8. [x] Rename Photo navigation to Add payment, add text receipt statuses and hide-amounts controls on passbook/calculator/Confirm. Hide actual DOM values/labels while hidden, retain no exported-file privacy promise.
-9. [ ] Run verify, review, privacy checks and 390x844 English/Burmese browser flows; update board/log with what was real or mocked. Keep existing fonts/green/indigo/amber visual system and reduced-motion behavior.
+9. [x] Run available verify/review/privacy and 390x844 English/Burmese browser checks; record remaining handoff checks below. Existing fonts/green/indigo/amber visual system and reduced-motion behavior retained.
 
 Validation: tests first per behavior, then npm run verify before each implementation commit. Browser storage tests use synthetic session-only entries; cloud mutation mocks plus RLS database tests cover access isolation. Live hosted mutation, live AI accuracy and native-speaker translation approval are not claimed. Porting map/repo skills from prior unmerged work are absent; their known procedures are applied explicitly.
+
+## Final evidence and Tolga handoff
+
+- Eight feature commits plus a final review/documentation commit on `mushaf/M8-passbook-improvements`. No community implementation or migration changes.
+- `npm run verify` passes lint, unit/database tests and production build/TypeScript. Final command count is recorded in the Codex log. Existing font fallback/reader tracing build warnings remain.
+- Playwright at 390x844 exercised English/Burmese screens, synthetic session saves, failed-save recovery, details/edit/received/delete, empty state, calculator, selected CSV contents and screen-privacy reload persistence. Screenshots are ignored in `.shots/`.
+- Codex branch review identified fractional-baht editor minimum (fixed) and browser traversal portability (open). Editor now shares the reload/leave guard.
+- Browser Back did not retain the draft in the final traversal experiment. An indexed-history fallback was discarded; Back/Forward protection remains dependent on Navigation API/browser behavior and must be verified/fixed by Tolga before relying on it. Link-leave prompts were exercised; full mobile lifecycle coverage is not claimed.
+- User explicitly accepted incomplete runtime proof and requested push for Tolga to verify. Live Supabase writes, live reader accuracy, real-device camera/Back behavior and native-speaker Burmese approval remain unverified. Cloud mutation tests use mocks; RLS tests use an in-memory database.
+- Privacy diff review: no new image/model-input paths, no database schema changes, no new real personal data or secrets; export intentionally omits nicknames/IDs. Hide amounts is screen privacy only. Project-owned UI/privacy/board skills and porting map are absent on this branch; their procedures were applied manually, not claimed as tool runs.
